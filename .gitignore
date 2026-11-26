@@ -11,3 +11,4 @@
 /.config
 /Properties/PublishProfiles
 /Properties/ServiceDependencies/SaludLaboral6toUAA - Web Deploy/profile.arm.json
+/bin/Debug/net11.0
