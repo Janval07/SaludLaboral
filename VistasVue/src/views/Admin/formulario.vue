@@ -98,6 +98,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -151,14 +154,11 @@ export default {
         Formulario,
       }
       console.log(CapturaFormulario)
-      const res = await this.$axios.post(
-        'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/GuardarDatosFormulario',
-        CapturaFormulario,
-      )
+      const res = await api.apiRequest('post', url.guardarDatosFormulario, CapturaFormulario)
 
-      console.log(res.data)
+      console.log(res)
 
-      localStorage.setItem('DatosFormulario', JSON.stringify(res.data))
+      localStorage.setItem('DatosFormulario', JSON.stringify(res))
 
       //Captura de preguntas de formulario
       this.$router.push('/formulario2')

@@ -52,6 +52,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -75,10 +78,8 @@ export default {
         Rol: this.rol,
       }
       // console.log(Usuario)
-      await this.$axios.post(
-        'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/ModificarUsuario',
-        Usuario,
-      )
+      await api.apiRequest('post', url.modificarUsuario, Usuario)
+
       this.LimpiarCampos()
       alert('¡Usuario actualizado con éxito!')
     },

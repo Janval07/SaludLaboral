@@ -40,6 +40,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -62,11 +65,8 @@ export default {
         Contrasena: this.contrasena,
         Rol: this.rol,
       }
-
-      await this.$axios.post(
-        'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/AgregarUsuario',
-        Usuario,
-      )
+      
+      await api.apiRequest('post', url.agregarUsuario, Usuario)
       this.LimpiarCampos()
       alert('¡Usuario registrado con éxito!')
     },

@@ -58,6 +58,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -67,11 +70,10 @@ export default {
   },
   methods: {},
   async mounted() {
-    const res = await this.$axios.post(
-      'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/ConsultarTrabajador',
-      {},
-    )
-    this.trabajadores = res.data
+
+    console.log(url.consultarTrabajador)
+    const res = await api.apiRequest('post', url.consultarTrabajador, {})
+    this.trabajadores = res
     // console.log(res)
   },
 }

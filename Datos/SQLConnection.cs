@@ -1,44 +1,47 @@
-﻿namespace Final.Datos
+﻿using Microsoft.Extensions.Configuration;
+using System;
+
+namespace Final.Datos
 {
-        public static class SQLConnection
+    public static class SQLConnection
+    {
+        private static readonly IConfigurationRoot _configuration;
+
+        static SQLConnection()
         {
-            private static IConfigurationRoot _configuration;
-            static SQLConnection()
-            {
-            // Cargar la configuración desde el archivo appsettings.json
-#if DEBUG
-            string basePath = Directory.GetParent(Environment.CurrentDirectory).Parent.FullName;
-                var builder = new ConfigurationBuilder()
-                    .SetBasePath(basePath)
-                    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
-                _configuration = builder.Build();
-#else
+            // AppContext.BaseDirectory apunta siempre al directorio donde reside el ejecutable/DLL,
+            // funcionando igual en Debug (bin/Debug/netX.0) y en Producción.
             var builder = new ConfigurationBuilder()
                 .SetBasePath(AppContext.BaseDirectory)
-                .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddEnvironmentVariables(); // Permite sobrescribir con variables de Azure/Servidor
+
             _configuration = builder.Build();
-#endif
+        }
+
+        /// <summary>
+        /// Obtiene la cadena de conexión especificada desde appsettings.json o variables de entorno.
+        /// </summary>
+        /// <param name="llaveCadena">Nombre de la llave dentro de "ConnectionStrings".</param>
+        /// <returns>La cadena de conexión configurada.</returns>
+        public static string DB_ObtenCadenaConexion(string llaveCadena)
+        {
+            if (string.IsNullOrWhiteSpace(llaveCadena))
+            {
+                throw new ArgumentException("El nombre de la cadena de conexión no puede estar vacío.", nameof(llaveCadena));
             }
 
-            /// <summary>
-            /// Obtiene La cadena de conexion que se Especifique
-            /// </summary>
-            /// <param name="LlaveCadena">Nombre de la cadena de conexion</param>
-            /// <returns>Regresa la cadena de conexion</returns>
-            public static string DB_ObtenCadenaConexion(string LlaveCadena)
+            // Busca primero en la sección "ConnectionStrings" de appsettings.json 
+            // o en variables de entorno tipo ConnectionStrings__NombreLlave
+            string? connectionString = _configuration.GetConnectionString(llaveCadena);
+
+            if (string.IsNullOrWhiteSpace(connectionString))
             {
-            //Se toma la conexion de App Settings de Azure o de las variables de entorno 
-            //return Environment.GetEnvironmentVariable(LlaveCadena);
+                throw new InvalidOperationException(
+                    $"No se encontró la cadena de conexión '{llaveCadena}' en appsettings.json ni en las variables de entorno.");
+            }
 
-            //Forma Tradicional
-            //return ConfigurationManager.ConnectionStrings[LlaveCadena].ConnectionString;
-
-            //Forma mas moderna con IConfiguration
-            //return _configuration.GetConnectionString(LlaveCadena);
-            //return "Server=DESKTOP-FSGELDJ\\SQLEXPRESS;Database=SaludLaboral;User Id=sa;Password=admin;TrustServerCertificate=True;";
-            return "Server=tcp:saludlaboralserverdb.database.windows.net,1433;Initial Catalog=SaludLaboral;Persist Security Info=False;User ID=janval;Password=Proyecto.Final;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;";
-        }
-
-
+            return connectionString;
         }
     }
+}

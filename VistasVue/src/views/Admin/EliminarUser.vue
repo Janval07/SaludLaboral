@@ -18,6 +18,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -31,10 +34,8 @@ export default {
         Id_estudiante: this.id_estudiante,
       }
 
-      await this.$axios.post(
-        'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/EliminarUsuario',
-        id,
-      )
+      await api.apiRequest('post', url.eliminarUsuario, id)
+      
       this.LimpiarCampos()
       alert('¡Usuario eliminado con éxito!')
     },

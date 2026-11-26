@@ -46,9 +46,15 @@ namespace Final.Datos
 
                 int ResultadosPositivos = formulario.Where(r=>r.Respuesta == "Si").Count();
                 int totalPreguntasSiyNo = formulario.Where(p => p.Respuesta == "Si" || p.Respuesta == "No").Count();
-                decimal valoracion = ResultadosPositivos / Convert.ToDecimal(totalPreguntasSiyNo);
 
-                item.PorcentajeValoracion = valoracion * 100;
+                decimal valoracion = 0;
+                if (totalPreguntasSiyNo == 0)
+                    item.PorcentajeValoracion = 0;
+                else
+                {
+                    valoracion = ResultadosPositivos / Convert.ToDecimal(totalPreguntasSiyNo);
+                    item.PorcentajeValoracion = valoracion * 100;
+                }
 
                 if ((double)valoracion < 0.66)
                     item.ResultadoValoracion = "Negativa";

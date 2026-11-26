@@ -54,6 +54,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -68,13 +71,10 @@ export default {
         Id_estudiante: this.id_estudiante,
       }
       console.log(Usuario)
-      const res = await this.$axios.post(
-        'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/ConsultarUsuario',
-        Usuario,
-      )
+      const res = await api.apiRequest('post', url.consultarUsuario, Usuario)
       // console.log(res)
 
-      this.estudiante = res.data
+      this.estudiante = res
     },
 
     async LimpiarCampos() {

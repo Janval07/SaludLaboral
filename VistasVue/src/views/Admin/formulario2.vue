@@ -19,30 +19,38 @@
           </p>
 
           <div class="flex flex-col gap-4 mb-6">
-            <label v-for="(option, idx) in Opciones" :key="idx">
+            <div v-for="(option, idx) in Opciones" :key="idx">
               <div v-if="option.idPregunta == idPregunta">
                 <div v-if="option.opcion == 'Booleano'">
                   <div class="form-check mb-3">
                     <input
-                      v-model="RespuestaSi"
+                      v-model="Respuesta"
                       class="form-check-input h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"
                       type="radio"
-                      name="radioDefault"
-                      id="radioDefault1"
+                      :name="'respuesta-' + idPregunta"
+                      :id="'radioSi-' + idx"
+                      value="Si"
                     />
-                    <label class="form-check-label inline-block text-gray-800" for="radioDefault1">
+                    <label
+                      class="form-check-label inline-block text-gray-800"
+                      :for="'radioSi-' + idx"
+                    >
                       Si
                     </label>
                   </div>
                   <div class="form-check">
                     <input
-                      v-model="RespuestaNo"
+                      v-model="Respuesta"
                       class="form-check-input h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"
                       type="radio"
-                      name="radioDefault"
-                      id="radioDefault2"
+                      :name="'respuesta-' + idPregunta"
+                      :id="'radioNo-' + idx"
+                      value="No"
                     />
-                    <label class="form-check-label inline-block text-gray-800" for="radioDefault2">
+                    <label
+                      class="form-check-label inline-block text-gray-800"
+                      :for="'radioNo-' + idx"
+                    >
                       No
                     </label>
                   </div>
@@ -65,8 +73,9 @@
                       v-model="Respuesta"
                       class="form-check-input h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"
                       type="radio"
-                      name="radioDefault"
+                      :name="'respuesta-' + idPregunta"
                       :id="'radioOption' + idx"
+                      :value="option.opcion === 'Sí' ? 'Si' : option.opcion"
                     />
                     <label
                       class="form-check-label inline-block text-gray-800"
@@ -77,7 +86,7 @@
                   </div>
                 </div>
               </div>
-            </label>
+            </div>
           </div>
 
           <div class="flex justify-between mt-8">
@@ -114,6 +123,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   data() {
     return {
@@ -124,20 +136,11 @@ export default {
       Preguntas: null,
       Opciones: null,
       Respuesta: null,
-      RespuestaSi: null,
-      RespuestaNo: null,
     }
   },
   created() {},
   methods: {
     async nextQuestion() {
-      if (this.RespuestaSi == 'on') {
-        this.Respuesta = 'Si'
-      }
-      if (this.RespuestaNo == 'on') {
-        this.Respuesta = 'No'
-      }
-
       var CapRes = {
         Id_formulario: 0,
         Folio: this.CapturaRespuestas.formulario[0].folio,
@@ -147,15 +150,12 @@ export default {
         Id_pregunta: this.idPregunta,
       }
 
-          const res = await this.$axios.post('https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/GuardarRespuestas', CapRes)
-
-      if (res.data > 0) {
+      const res = await api.apiRequest('post', url.guardarRespuestas, CapRes)
+      if (res > 0) {
         if (this.idPregunta <= this.Preguntas.length - 1) {
           this.idPregunta++
 
           //Limpiar respuestas
-          this.RespuestaSi = null
-          this.RespuestaNo = null
           this.Respuesta = null
         }
       }
@@ -166,12 +166,6 @@ export default {
       }
     },
     submitAnswers() {
-      if (this.RespuestaSi == 'on') {
-        this.Respuesta = 'Si'
-      }
-      if (this.RespuestaNo == 'on') {
-        this.Respuesta = 'No'
-      }
       if (this.Respuesta == null) {
         alert('Responde la ultima pregunta!')
         return
@@ -201,20 +195,16 @@ export default {
 
     console.log(this.CapturaRespuestas)
 
-    const res = await this.$axios.post(
-      'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/ObtenerPreguntas',
-      this.CapturaRespuestas,
-    )
+    //Obtener Preguntas
+    const res = await api.apiRequest('post', url.obtenerPreguntas, this.CapturaRespuestas)
     //console.log(res)
     // Se asigna resultado a variable pregunta
-    this.Preguntas = res.data
+    this.Preguntas = res
 
     //Consultar Opciones
-    const op = await this.$axios.get(
-      'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/ObtenerOpciones',
-    )
+    const op = await api.apiRequest('get', url.obtenerOpciones)
     // Se asigna resultado a variable opciones
-    this.Opciones = op.data
+    this.Opciones = op
 
     //console.log(this.Opciones)
   },

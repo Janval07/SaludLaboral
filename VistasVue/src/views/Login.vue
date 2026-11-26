@@ -156,6 +156,9 @@
 </template>
 
 <script>
+import api from '@/services/api'
+import url from '@/services/apiUrls'
+
 export default {
   name: 'App',
   data() {
@@ -172,18 +175,16 @@ export default {
         id_estudiante: this.usuario,
         contrasena: this.contrasena,
       }
-      //https://localhost:44338
-      const res = await this.$axios.post(
-        'https://saludlaboral6touaa-f8gccmcccghddqad.mexicocentral-01.azurewebsites.net/api/login',
-        Estudiante,
-      )
-      // this.isEnabled = true
-      if (res.data.rol == 'user' || res.data.rol == 'admin') {
-        localStorage.setItem('userSession', JSON.stringify(res.data))
+      
+      const res = await api.apiRequest('post', url.login, Estudiante)
 
-        if (res.data.rol == 'user') {
+      // this.isEnabled = true
+      if (res.rol == 'user' || res.rol == 'admin') {
+        localStorage.setItem('userSession', JSON.stringify(res))
+
+        if (res.rol == 'user') {
           this.$router.push({ name: 'inicioalumno' })
-        } else if (res.data.rol == 'admin') {
+        } else if (res.rol == 'admin') {
           this.$router.push({ name: 'inicioadmin' })
         }
       }
