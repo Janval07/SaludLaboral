@@ -109,48 +109,86 @@
     </div>
   </div>
 
-  <section id="iniciarsesion">
-    <div class="contenedor w-50">
-      <!-- <form
-        action="http://localhost:8080/Proyecto_SaludLaboral/ServletLogIn"
-        method="post"
-        class="formulario"
-      > -->
-      <div>
-        <img src="../assets/img/uaa.png" alt="Logo 1" class="logo1" />
-        <img src="../assets/img/uaa_enf.jpg" alt="Logo 2" class="logo2" />
-      </div>
+  <section id="iniciarsesion" class="login-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card login-card border-0 shadow-lg">
+            <div class="card-body p-4 p-md-5">
+              <div class="d-flex justify-content-center align-items-center gap-3 mb-4 login-brand-logos">
+                <img
+                  src="../assets/img/uaa.png"
+                  alt="Universidad Autónoma de Aguascalientes"
+                  class="login-logo"
+                />
+                <img
+                  src="../assets/img/uaa_enf.jpg"
+                  alt="Departamento de Enfermería"
+                  class="login-logo"
+                />
+              </div>
 
-      <div class="campo">
-        <label for="usuario">Usuario:</label>
-        <input
-          type="text"
-          id="usuario"
-          name="usuario"
-          class="input-usuario"
-          v-model="usuario"
-          required
-        />
-      </div>
+              <div class="text-center mb-4">
+                <h1 class="h3 fw-bold mb-2 login-title">Bienvenido</h1>
+                <p class="text-secondary mb-0">Ingresa tus credenciales para continuar.</p>
+              </div>
 
-      <div class="campo">
-        <label for="codigo">Contrase&ntilde;a:</label>
-        <input
-          type="password"
-          id="codigo"
-          name="codigo"
-          class="input-codigo"
-          v-model="contrasena"
-          required
-        />
-      </div>
+              <form @submit.prevent="login">
+                <div class="mb-3">
+                  <label for="usuario" class="form-label fw-semibold">Usuario</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light" aria-hidden="true">
+                      <i class="bi bi-person"></i>
+                    </span>
+                    <input
+                      type="text"
+                      id="usuario"
+                      name="usuario"
+                      class="form-control"
+                      v-model="usuario"
+                      required
+                      minlength="1"
+                      maxlength="20"
+                      pattern="[0-9]+"
+                      title="Solo se permiten números (máx. 20 caracteres)"
+                      autocomplete="username"
+                    />
+                  </div>
+                </div>
 
-      <div class="d-flex justify-content-center">
-        <button class="boton" @click="login">Ingresar</button>
-        <!-- :disabled="!isEnabled" -->
+                <div class="mb-4">
+                  <label for="codigo" class="form-label fw-semibold">Contraseña</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light" aria-hidden="true">
+                      <i class="bi bi-lock"></i>
+                    </span>
+                    <input
+                      type="password"
+                      id="codigo"
+                      name="codigo"
+                      class="form-control"
+                      v-model="contrasena"
+                      required
+                      minlength="1"
+                      maxlength="20"
+                      pattern="[A-Za-z0-9]+"
+                      title="Solo se permiten letras y números (máx. 20 caracteres)"
+                      autocomplete="current-password"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-primary w-100 py-2 rounded-pill shadow-sm login-submit"
+                >
+                  <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Ingresar
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
-      <!-- </form> -->
-      <div id="mensajeError" class="mensaje-error"></div>
     </div>
   </section>
 </template>
@@ -170,6 +208,11 @@ export default {
   },
   methods: {
     async login() {
+      if (!this.usuario || !this.contrasena) {
+        alert('Por favor, llene todos los campos')
+        return
+      }
+
       this.isEnabled = false
       var Estudiante = {
         id_estudiante: this.usuario,
@@ -195,3 +238,96 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+:global(html) {
+  scroll-behavior: smooth;
+}
+
+#iniciarsesion.login-section {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  padding: 4rem 0;
+  scroll-margin-top: 5rem;
+  background:
+    radial-gradient(ellipse at 12% 15%, rgba(13, 110, 253, 0.08), transparent 35%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+}
+
+.login-section > .container {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.login-card {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.97);
+}
+
+.login-brand-logos {
+  min-height: 6rem;
+}
+
+.login-logo {
+  width: auto;
+  max-width: 44%;
+  max-height: 6rem;
+  object-fit: contain;
+}
+
+.login-eyebrow {
+  color: #52749b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.login-title {
+  color: #183b63;
+}
+
+.input-group-text {
+  min-width: 2.9rem;
+  justify-content: center;
+  color: #52749b;
+  border-color: #dee5ed;
+}
+
+.input-group .form-control {
+  min-height: 2.9rem;
+  border-color: #dee5ed;
+}
+
+.input-group .form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.login-submit {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html) {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #iniciarsesion.login-section {
+    padding: 2.5rem 0;
+  }
+
+  .login-brand-logos {
+    min-height: 5rem;
+  }
+
+  .login-logo {
+    max-height: 5rem;
+  }
+}
+</style>
