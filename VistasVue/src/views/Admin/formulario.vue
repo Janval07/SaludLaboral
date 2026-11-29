@@ -1,96 +1,197 @@
 <template>
-  <div class="bloque-titulo">
-    <h1>I. FACTORES CONDICIONANTES B&Aacute;SICOS</h1>
+  <div class="bg-primary text-white text-center py-4 mb-4 shadow-sm">
+    <h1 class="h3 fw-bold m-0">I. FACTORES CONDICIONANTES B&Aacute;SICOS</h1>
   </div>
   <div class="contenedor">
-    <br />
     <!-- Página 1 -->
     <div class="pagina" id="pagina1">
-      <fieldset class="fieldset">
-        <legend>Descriptivos de la Persona</legend>
+      <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-body p-4">
+          <fieldset class="border-0 p-0 m-0" aria-labelledby="descriptivos-title">
+            <h4 id="descriptivos-title" class="card-title text-secondary border-bottom pb-2 mb-4">
+              Descriptivos de la Persona
+            </h4>
 
-        <label for="folio" class="label">Folio:</label>
-        <input
-          type="text"
-          v-model="folio"
-          id="folio"
-          name="folio"
-          class="input"
-          required
-        /><br /><br />
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="folio" class="form-label fw-semibold">Folio:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-hash"></i
+                  ></span>
+                  <input
+                    type="text"
+                    v-model="folio"
+                    id="folio"
+                    name="folio"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
 
-        <label for="fecha" class="label">Fecha:</label>
-        <input type="date" v-model="fecha" id="fecha" name="fecha" class="input" required />
-        <br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="fecha" class="form-label fw-semibold">Fecha:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-calendar"></i
+                  ></span>
+                  <input
+                    type="date"
+                    v-model="fecha"
+                    id="fecha"
+                    name="fecha"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
 
-        <label for="nombre" class="label">Nombre:</label>
-        <input type="text" v-model="nombre" id="nombre" name="nombre" class="input" required />
-        <br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="nombre" class="form-label fw-semibold">Nombre:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-person"></i
+                  ></span>
+                  <input
+                    type="text"
+                    v-model="nombre"
+                    id="nombre"
+                    name="nombre"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
 
-        <label for="apellidos" class="label">Apellidos:</label>
-        <input
-          type="text"
-          id="apellidos"
-          v-model="apellidos"
-          name="apellidos"
-          class="input"
-          required
-        />
-        <br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="apellidos" class="form-label fw-semibold">Apellidos:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-people"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="apellidos"
+                    v-model="apellidos"
+                    name="apellidos"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
 
-        <label for="edad" class="label">Edad:</label>
-        <input
-          type="number"
-          v-model="edad"
-          id="edad"
-          name="edad"
-          class="input"
-          required
-        /><br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="edad" class="form-label fw-semibold">Edad:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"><i class="bi bi-123"></i></span>
+                  <input
+                    type="number"
+                    v-model="edad"
+                    id="edad"
+                    name="edad"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
 
-        <label for="sexo" class="label">Sexo:</label>
-        <select id="sexo" name="sexo" class="select" v-model="sexo" required>
-          <option value="">Seleccione una opci&oacute;n</option>
-          <option value="Masculino">Masculino</option>
-          <option value="Femenino">Femenino</option>
-          <option value="Prefiero no Contestar">Prefiero no Contestar</option></select
-        ><br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="sexo" class="form-label fw-semibold">Sexo:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-person-vcard"></i
+                  ></span>
+                  <select id="sexo" name="sexo" class="form-select" v-model="sexo" required>
+                    <option value="">Seleccione una opci&oacute;n</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Prefiero no Contestar">Prefiero no Contestar</option>
+                  </select>
+                </div>
+              </div>
 
-        <label for="estadocivil" class="label">Estado Civil:</label>
-        <select id="estadocivil" name="estadocivil" v-model="estado_civil" class="select" required>
-          <option value="">Seleccione una opci&oacute;n</option>
-          <option value="Soltero">Soltero</option>
-          <option value="Casado">Casado</option>
-          <option value="Divorciado">Divorciado</option>
-          <option value="Union Libre">Union Libre</option>
-          <option value="Viudo">Viudo</option>
-          <option value="Otro">Otro</option></select
-        ><br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="estadocivil" class="form-label fw-semibold">Estado Civil:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-heart"></i
+                  ></span>
+                  <select
+                    id="estadocivil"
+                    name="estadocivil"
+                    v-model="estado_civil"
+                    class="form-select"
+                    required
+                  >
+                    <option value="">Seleccione una opci&oacute;n</option>
+                    <option value="Soltero">Soltero</option>
+                    <option value="Casado">Casado</option>
+                    <option value="Divorciado">Divorciado</option>
+                    <option value="Union Libre">Union Libre</option>
+                    <option value="Viudo">Viudo</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+              </div>
 
-        <label for="escolaridad" class="label">Escolaridad:</label>
-        <select id="escolaridad" name="escolaridad" v-model="escolaridad" class="select" required>
-          <option value="">Seleccione una opci&oacute;n</option>
-          <option value="Prescolar">Prescolar</option>
-          <option value="Primaria">Primaria</option>
-          <option value="Secundaria">Secundaria</option>
-          <option value="Media Superior">Media Superior</option>
-          <option value="Superior">Superior</option>
-          <option value="Otro">Otro</option></select
-        ><br /><br />
+              <div class="col-md-6 mb-3">
+                <label for="escolaridad" class="form-label fw-semibold">Escolaridad:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-mortarboard"></i
+                  ></span>
+                  <select
+                    id="escolaridad"
+                    name="escolaridad"
+                    v-model="escolaridad"
+                    class="form-select"
+                    required
+                  >
+                    <option value="">Seleccione una opci&oacute;n</option>
+                    <option value="Prescolar">Prescolar</option>
+                    <option value="Primaria">Primaria</option>
+                    <option value="Secundaria">Secundaria</option>
+                    <option value="Media Superior">Media Superior</option>
+                    <option value="Superior">Superior</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+              </div>
 
-        <label for="empresa" class="label">Empresa:</label>
-        <input
-          type="text"
-          id="empresa"
-          name="empresa"
-          v-model="nombre_empresa"
-          class="input"
-          required
-        /><br /><br />
-      </fieldset>
-      <div class="navegacion">
-        <button type="button" class="boton-completo" @click="siguiente">
-          <span class="flecha">&#x25B6;</span> Siguiente
+              <div class="col-12 mb-3">
+                <label for="empresa" class="form-label fw-semibold">Empresa:</label>
+                <div class="input-group">
+                  <span class="input-group-text" aria-hidden="true"
+                    ><i class="bi bi-building"></i
+                  ></span>
+                  <input
+                    type="text"
+                    id="empresa"
+                    name="empresa"
+                    v-model="nombre_empresa"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="navegacion d-flex justify-content-end gap-3 mt-4">
+        <router-link
+          to="/InicioAdmin"
+          class="btn btn-outline-secondary btn-lg rounded-pill px-4 me-2"
+        >
+          <i class="bi bi-arrow-left me-2"></i> Regresar
+        </router-link>
+        <button
+          type="button"
+          class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm"
+          @click="siguiente"
+        >
+          Siguiente <i class="bi bi-arrow-right ms-2"></i>
         </button>
       </div>
     </div>
