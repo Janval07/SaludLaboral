@@ -63,7 +63,7 @@
               <router-link
                 to="/formulario"
                 target="mainFrame"
-                class="btn btn-primary w-100 rounded-pill mt-3"
+                class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
               >
                 <i class="bi bi-file-earmark-text me-2" aria-hidden="true"></i>
                 Formulario
@@ -80,7 +80,7 @@
               <router-link
                 to="/AdminUser"
                 target="mainFrame"
-                class="btn btn-primary w-100 rounded-pill mt-3"
+                class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
               >
                 <i class="bi bi-people me-2" aria-hidden="true"></i>
                 Usuarios
@@ -97,8 +97,8 @@
               <router-link
                 to="/informe"
                 target="mainFrame"
-                class="btn btn-primary w-100 rounded-pill mt-3"
-              >
+                class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
+                >
                 <i class="bi bi-journal-text me-2" aria-hidden="true"></i>
                 Informe
               </router-link>
@@ -156,8 +156,8 @@ export default {
 }
 
 .eyebrow {
-  color: #4763b8;
-  font-size: 1.2rem;
+  color: #364983;
+  font-size: 25pt;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-align: center;
@@ -165,7 +165,7 @@ export default {
 
 .dashboard-title {
   color: #233f5b;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: 18pt;
   font-weight: 700;
 }
 
@@ -176,6 +176,7 @@ export default {
 }
 
 .texto p {
+  font-size: 14pt;
   margin: 0;
 }
 
