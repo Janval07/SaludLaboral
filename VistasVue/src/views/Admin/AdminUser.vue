@@ -1,91 +1,169 @@
 <template>
-  <nav class="navbar sticky-top navbar-expand-sm navbar-white">
+  <nav class="navbar sticky-top navbar-expand-sm bg-white shadow-sm admin-user-navbar">
     <div class="container-fluid">
-      <div class="navbar-center">
-        <a class="navbar-brand ms-2" href="#">
-          <span class="web-color ms-2">ADMINISTRAR USUARIO</span>
-        </a>
-      </div>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mynavbar"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <!-- <div class="collapse navbar-collapse" id="mynavbar">
-                    <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#../../Principal/PrincipalAdmin.html">Regresar</a>
-                    </li>
-                        </ul>
-                    </li>
-                    </ul>
-                </div> -->
+      <a class="navbar-brand ms-2" href="#">
+        <span class="web-color">
+          <i class="bi bi-person-gear me-2" aria-hidden="true"></i>
+          ADMINISTRAR USUARIO
+        </span>
+      </a>
     </div>
   </nav>
 
-  <section id="pantalla">
-    <div class="contenedor">
-      <div class="row row-cols-1 row-cols-md-4 mb-3 text-center">
-        <!-- Agregar -->
-        <div class="col">
-          <div class="card mb-4 rounded-3 shadow-sm h-100">
-            <div class="card-body">
-              <i class="bi bi-person-plus display-4 mb-3"></i>
-              <h5 class="card-title">Agregar alumno</h5>
-              <router-link to="/AgregarUser" target="mainFrame" class="boton"> Alta </router-link>
+  <main class="admin-user-page">
+    <div class="admin-user-container">
+      <router-link
+        to="/InicioAdmin"
+        class="btn btn-outline-secondary rounded-pill mb-4"
+      >
+        <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
+        Regresar
+      </router-link>
+
+      <section class="card shadow-sm border-0 rounded-4 options-panel">
+        <div class="card-body p-3 p-md-4 p-lg-5">
+          <header class="text-center mb-4">
+            <h1 class="page-title mb-2">Gestión de usuarios</h1>
+            <p class="page-subtitle mb-0">Elige una acción para administrar los registros.</p>
+          </header>
+
+          <div class="row g-4 text-center mt-4">
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                  <i
+                    class="bi bi-person-plus display-4 mb-3 text-success"
+                    aria-hidden="true"
+                  ></i>
+                  <h2 class="card-title fs-5">Agregar alumno</h2>
+                  <router-link
+                    to="/AgregarUser"
+                    target="mainFrame"
+                    class="btn btn-primary w-100 rounded-pill mt-3"
+                  >
+                    <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>
+                    Alta
+                  </router-link>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                  <i
+                    class="bi bi-person-dash display-4 mb-3 text-danger"
+                    aria-hidden="true"
+                  ></i>
+                  <h2 class="card-title fs-5">Eliminar alumno</h2>
+                  <router-link
+                    to="/EliminarUser"
+                    target="mainFrame"
+                    class="btn btn-primary w-100 rounded-pill mt-3"
+                  >
+                    <i class="bi bi-trash me-2" aria-hidden="true"></i>
+                    Baja
+                  </router-link>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                  <i
+                    class="bi bi-pencil-square display-4 mb-3 text-warning"
+                    aria-hidden="true"
+                  ></i>
+                  <h2 class="card-title fs-5">Modificar alumno</h2>
+                  <router-link
+                    to="/ModificarUser"
+                    target="mainFrame"
+                    class="btn btn-primary w-100 rounded-pill mt-3"
+                  >
+                    <i class="bi bi-pencil me-2" aria-hidden="true"></i>
+                    Cambio
+                  </router-link>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                  <i
+                    class="bi bi-search display-4 mb-3 text-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <h2 class="card-title fs-5">Consultar alumno</h2>
+                  <router-link
+                    to="/ConsultaUser"
+                    target="mainFrame"
+                    class="btn btn-primary w-100 rounded-pill mt-3"
+                  >
+                    <i class="bi bi-search me-2" aria-hidden="true"></i>
+                    Consulta
+                  </router-link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <!-- Eliminar -->
-        <div class="col">
-          <div class="card mb-4 rounded-3 shadow-sm h-100">
-            <div class="card-body">
-              <i class="bi bi-person-dash display-4 mb-3"></i>
-              <h5 class="card-title">Eliminar alumno</h5>
-              <router-link to="/EliminarUser" target="mainFrame" class="boton"> Baja </router-link>
-            </div>
-          </div>
-        </div>
-
-        <!-- Modificar -->
-        <div class="col">
-          <div class="card mb-4 rounded-3 shadow-sm h-100">
-            <div class="card-body">
-              <i class="bi bi-pencil-square display-4 mb-3"></i>
-              <h5 class="card-title">Modificar alumno</h5>
-              <router-link to="/ModificarUser" target="mainFrame" class="boton">
-                Cambio
-              </router-link>
-            </div>
-          </div>
-        </div>
-
-        <!-- Consultar -->
-        <div class="col">
-          <div class="card mb-4 rounded-3 shadow-sm h-100">
-            <div class="card-body">
-              <i class="bi bi-search display-4 mb-3"></i>
-              <h5 class="card-title">Consultar alumno</h5>
-              <router-link to="/ConsultaUser" target="mainFrame" class="boton">
-                Consulta
-              </router-link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Fila nueva con botón centrado -->
-      <div class="row">
-        <div class="col text-center mt-4">
-          <router-link to="/InicioAdmin" class="boton"> Regresar </router-link>
-        </div>
-      </div>
+      </section>
     </div>
-  </section>
+  </main>
 </template>
 
-<script></script>
+<style scoped>
+.admin-user-navbar .navbar-brand {
+  color: #233f5b !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.admin-user-navbar .navbar-brand:hover {
+  transform: none;
+}
+
+.admin-user-page {
+  min-height: calc(100vh - 56px);
+  padding: 2rem 1rem 3rem;
+}
+
+.admin-user-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-title {
+  color: #233f5b;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.page-subtitle {
+  color: #64748b;
+  text-align: center;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.card-title {
+  color: #233f5b;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .admin-user-page {
+    padding: 1.5rem 1rem 2rem;
+  }
+}
+</style>
