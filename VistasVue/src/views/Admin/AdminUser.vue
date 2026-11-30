@@ -39,7 +39,7 @@
                   <router-link
                     to="/AgregarUser"
                     target="mainFrame"
-                    class="btn btn-primary w-100 rounded-pill mt-3"
+                    class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
                   >
                     <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>
                     Alta
@@ -59,7 +59,7 @@
                   <router-link
                     to="/EliminarUser"
                     target="mainFrame"
-                    class="btn btn-primary w-100 rounded-pill mt-3"
+                    class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
                   >
                     <i class="bi bi-trash me-2" aria-hidden="true"></i>
                     Baja
@@ -79,7 +79,7 @@
                   <router-link
                     to="/ModificarUser"
                     target="mainFrame"
-                    class="btn btn-primary w-100 rounded-pill mt-3"
+                    class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
                   >
                     <i class="bi bi-pencil me-2" aria-hidden="true"></i>
                     Cambio
@@ -99,7 +99,7 @@
                   <router-link
                     to="/ConsultaUser"
                     target="mainFrame"
-                    class="btn btn-primary w-100 rounded-pill mt-3"
+                    class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
                   >
                     <i class="bi bi-search me-2" aria-hidden="true"></i>
                     Consulta
