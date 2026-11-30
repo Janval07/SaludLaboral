@@ -1,19 +1,35 @@
 <template>
-  <div class="container my-5">
+  <div class="container my-5 guia-page">
     <div class="row justify-content-center">
       <div class="col-md-10">
-        <div class="card shadow rounded-4">
-          <div class="card-body">
-            <h1 class="text-center mb-4">GUÍA DE EVALUACIÓN</h1>
-
-            <!-- PDF embebido -->
-            <div class="ratio ratio-16x9">
-              <embed src="/doc/evaluacion.pdf" type="application/pdf" />
+        <div class="card border-0 shadow-lg rounded-4">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex justify-content-start mb-3">
+              <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="bi bi-arrow-left me-2"></i>Regresar
+              </router-link>
             </div>
 
-            <div class="text-center mt-4">
-              <a href="/doc/evaluacion.pdf" class="btn btn-primary" target="_blank">
-                <i class="bi bi-file-earmark-pdf"></i> Ver PDF en pestaña nueva
+            <h2 class="text-center fw-bold text-primary mb-2">
+              <i class="bi bi-journal-text me-2"></i>Guía de Evaluación
+            </h2>
+            <p class="text-center text-muted mb-4">
+              Consulte el documento oficial para conocer los criterios y el método de valoración de los trabajadores
+              (Referente teórico de Dorotea Elizabeth Orem).
+            </p>
+
+            <div class="ratio ratio-16x9 guia-pdf-viewer border rounded-3 overflow-hidden shadow-sm">
+              <embed src="/doc/evaluacion.pdf" type="application/pdf" class="w-100 h-100" />
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+              <a
+                href="/doc/evaluacion.pdf"
+                class="btn btn-primary rounded-pill px-4 shadow-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="bi bi-box-arrow-up-right me-2"></i>Abrir PDF en pestaña nueva
               </a>
             </div>
           </div>
@@ -22,3 +38,16 @@
     </div>
   </div>
 </template>
+
+<style scoped>
+.guia-page.container {
+  padding: 0 12px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.guia-pdf-viewer {
+  --bs-aspect-ratio: 65%;
+}
+</style>
