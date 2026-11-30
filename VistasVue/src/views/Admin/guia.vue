@@ -5,7 +5,7 @@
         <div class="card border-0 shadow-lg rounded-4">
           <div class="card-body p-4 p-md-5">
             <div class="d-flex justify-content-start mb-3">
-              <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill px-4">
+              <router-link :to="homeRoute" class="btn btn-outline-secondary rounded-pill px-4">
                 <i class="bi bi-arrow-left me-2"></i>Regresar
               </router-link>
             </div>
@@ -14,11 +14,13 @@
               <i class="bi bi-journal-text me-2"></i>Guía de Evaluación
             </h2>
             <p class="text-center text-muted mb-4">
-              Consulte el documento oficial para conocer los criterios y el método de valoración de los trabajadores
-              (Referente teórico de Dorotea Elizabeth Orem).
+              Consulte el documento oficial para conocer los criterios y el método de valoración de
+              los trabajadores (Referente teórico de Dorotea Elizabeth Orem).
             </p>
 
-            <div class="ratio ratio-16x9 guia-pdf-viewer border rounded-3 overflow-hidden shadow-sm">
+            <div
+              class="ratio ratio-16x9 guia-pdf-viewer border rounded-3 overflow-hidden shadow-sm"
+            >
               <embed src="/doc/evaluacion.pdf" type="application/pdf" class="w-100 h-100" />
             </div>
 
@@ -38,6 +40,20 @@
     </div>
   </div>
 </template>
+
+<script>
+export default {
+  computed: {
+    homeRoute() {
+      const session = JSON.parse(localStorage.getItem('userSession') || 'null')
+
+      if (session?.rol === 'user') return { name: 'inicioalumno' }
+      if (session?.rol === 'admin') return { name: 'inicioadmin' }
+      return { name: 'login' }
+    },
+  },
+}
+</script>
 
 <style scoped>
 .guia-page.container {

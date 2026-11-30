@@ -92,34 +92,24 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-  // Comprueba si esta logeado
-  const isAuthenticated = JSON.parse(localStorage.getItem('userSession'))
-  // Variables de las rutas para saber si requiere la autenticacion o que este logeado
+  const storedSession = localStorage.getItem('userSession')
+  const isAuthenticated = storedSession ? JSON.parse(storedSession) : null
   const requiresAuth = to.matched.some((record) => record.meta.requiresAuth)
-  // Requiere un rol especifico
   const requiredRole = to.meta.requiredRole
 
-  // Si no hay sesion continua con el login
-  if (isAuthenticated === null) {
-    next()
+  if (to.name === 'login') {
+    if (isAuthenticated?.rol === 'user') return next({ name: 'inicioalumno' })
+    if (isAuthenticated?.rol === 'admin') return next({ name: 'inicioadmin' })
+    if (isAuthenticated) return next({ name: 'noautorizado' })
+    return next()
   }
 
-  // Validacion de roles, valida si necesita autentificacion
-  if (to.meta.requiresAuth && !isAuthenticated) {
-    next('/')
-  } else {
-    //Valida si requiere autenticacion y valida que sea el rol correcto
-    if (requiresAuth && (requiredRole == 'all' || isAuthenticated.rol === requiredRole)) {
-      next()
-    } else {
-      // Si la ruta es el login y es usuario lo manda a inicio alumno
-      if (to.path === '/' && isAuthenticated.rol == 'user') return next('/inicioalumno')
-      // Si la ruta es el login y es usuario lo manda a inicio admin
-      else if (to.path === '/' && isAuthenticated.rol == 'admin') return next('/inicioadmin')
-      // Si la ruta no existe o no tiene permisos con el rol lo enviara a una ventana de "no autorizado"
-      else return next('/noautorizado') // o alguna vista de acceso denegado
-    }
+  if (requiresAuth && !isAuthenticated) return next({ name: 'login' })
+  if (!requiresAuth || requiredRole === 'all' || isAuthenticated?.rol === requiredRole) {
+    return next()
   }
+
+  return next({ name: 'noautorizado' })
 })
 
 export default router

@@ -43,7 +43,7 @@
               </div>
             </div>
 
-            <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill mt-5">
+            <router-link :to="homeRoute" class="btn btn-outline-secondary rounded-pill mt-5">
               <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Volver al Inicio
             </router-link>
           </div>
@@ -53,7 +53,19 @@
   </div>
 </template>
 
-<script></script>
+<script>
+export default {
+  computed: {
+    homeRoute() {
+      const session = JSON.parse(localStorage.getItem('userSession') || 'null')
+
+      if (session?.rol === 'user') return { name: 'inicioalumno' }
+      if (session?.rol === 'admin') return { name: 'inicioadmin' }
+      return { name: 'login' }
+    },
+  },
+}
+</script>
 
 <style scoped>
 .ayuda-page.container {

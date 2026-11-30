@@ -260,7 +260,7 @@
         </div>
         <div class="navegacion d-flex justify-content-end gap-3 mt-4">
           <router-link
-            to="/InicioAdmin"
+            :to="homeRoute"
             class="btn btn-outline-secondary btn-lg rounded-pill px-4 me-2"
           >
             <i class="bi bi-arrow-left me-2"></i> Regresar
@@ -299,6 +299,13 @@ export default {
     }
   },
   computed: {
+    homeRoute() {
+      const session = JSON.parse(localStorage.getItem('userSession') || 'null')
+
+      if (session?.rol === 'user') return { name: 'inicioalumno' }
+      if (session?.rol === 'admin') return { name: 'inicioadmin' }
+      return { name: 'login' }
+    },
     camposFaltantes() {
       return [
         { id: 'folio', label: 'Folio', value: this.folio },

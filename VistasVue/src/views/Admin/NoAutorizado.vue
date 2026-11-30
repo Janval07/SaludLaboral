@@ -1,28 +1,49 @@
 <template>
-  <div class="d-flex align-items-center justify-content-center min-vh-100">
-    <div class="acceso-denegado-card">
-      <div class="acceso-denegado-container d-flex align-items-center justify-content-center">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="64"
-          height="64"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#dc3545"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+  <div class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+    <div
+      class="card shadow-lg border-0 rounded-4 p-5 text-center m-3 w-100"
+      style="max-width: 500px"
+    >
+      <i class="bi bi-shield-lock-fill text-danger display-1 mb-4" aria-hidden="true"></i>
+      <h2 class="fw-bold text-dark mb-3">Acceso Denegado</h2>
+      <p class="text-muted fs-5 mb-4">
+        No tienes los permisos necesarios para acceder a esta página. Si crees que esto es un error,
+        contacta al administrador del sistema.
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <router-link
+          :to="{ name: 'login' }"
+          class="btn btn-primary rounded-pill px-4"
+          @click.prevent="goToLogin"
         >
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-        </svg>
-      </div>
-      <div class="d-flex align-items-center justify-content-center">
-        <h1 class="title">Acceso Denegado</h1>
-      </div>
-      <div class="d-flex align-items-center justify-content-center">
-        <p class="message">No tienes permiso para acceder a esta página.</p>
+          <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+          Volver a Iniciar Sesión
+        </router-link>
+        <router-link :to="homeRoute" class="btn btn-outline-secondary rounded-pill px-4">
+          <i class="bi bi-house-door me-2" aria-hidden="true"></i>
+          Ir al Inicio
+        </router-link>
       </div>
     </div>
   </div>
 </template>
+
+<script>
+export default {
+  computed: {
+    homeRoute() {
+      const session = JSON.parse(localStorage.getItem('userSession') || 'null')
+
+      if (session?.rol === 'user') return { name: 'inicioalumno' }
+      if (session?.rol === 'admin') return { name: 'inicioadmin' }
+      return { name: 'login' }
+    },
+  },
+  methods: {
+    goToLogin() {
+      localStorage.removeItem('userSession')
+      this.$router.push({ name: 'login' })
+    },
+  },
+}
+</script>
