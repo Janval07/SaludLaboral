@@ -32,6 +32,25 @@
               <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
                 <div class="card-body d-flex flex-column align-items-center p-4">
                   <i
+                    class="bi bi-table display-4 mb-3 text-primary"
+                    aria-hidden="true"
+                  ></i>
+                  <h2 class="card-title fs-5">Gestionar usuarios</h2>
+                  <router-link
+                    to="/GestionUser"
+                    class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
+                  >
+                    <i class="bi bi-people me-2" aria-hidden="true"></i>
+                    Ver estudiantes
+                  </router-link>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
+                <div class="card-body d-flex flex-column align-items-center p-4">
+                  <i
                     class="bi bi-person-plus display-4 mb-3 text-success"
                     aria-hidden="true"
                   ></i>

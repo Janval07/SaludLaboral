@@ -6,6 +6,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Final.Models;
 
+[Index("id_pregunta", Name = "IX_Formulario_id_pregunta")]
+[Index("id_trabajador", Name = "IX_Formulario_id_trabajador")]
 public partial class Formulario
 {
     [Key]

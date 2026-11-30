@@ -27,14 +27,14 @@ namespace Final.Datos
                 .AsNoTracking()
                 .Where(w => w.id_estudiante == Estudiante.Id_estudiante && w.Contrasena == Estudiante.Contrasena)
                 .FirstOrDefault();
-            
+
             //Convierte los resultados de base de datos a un objeto igual a la tabla
             EntEstudiante datosEstudiantes = mapperEntity.ToEntity<EntEstudiante>(data);
 
             return datosEstudiantes;
         }
 
-        public void GuardarUsuario(EntEstudiante Usuario) 
+        public void GuardarUsuario(EntEstudiante Usuario)
         {
             //Convierte EntEstudiante(Programa) a estudiante (de la base de datos)
             Estudiante entity = mapperEntity.ToEntity<Estudiante>(Usuario);
@@ -44,15 +44,25 @@ namespace Final.Datos
             context.SaveChanges();
 
             return;
-            
+
         }
 
         public void EliminarUsuario(EntEstudiante Usuario)
         {
-            var data = context.Estudiante
+
+            //valida que el usuario no exista en trabajador_estudiante, y si existe primero lo borra
+            var dataTrabajadorEstudiante = context.Trabajador_Estudiante
                 .Where(e => e.id_estudiante == Usuario.Id_estudiante)
                 .FirstOrDefault();
-            
+            if (dataTrabajadorEstudiante != null)
+            {
+                context.Trabajador_Estudiante.Remove(dataTrabajadorEstudiante);
+            }
+
+            var data = context.Estudiante
+            .Where(e => e.id_estudiante == Usuario.Id_estudiante)
+            .FirstOrDefault();
+
             context.Estudiante.Remove(data);
             context.SaveChanges();
 
@@ -65,7 +75,7 @@ namespace Final.Datos
                 .Where(e => e.id_estudiante == Usuario.Id_estudiante)
                 .FirstOrDefault();
 
-            if (data != null) 
+            if (data != null)
             {
                 data.Nombre = Usuario.Nombre;
                 data.Apellidos = Usuario.Apellidos;
@@ -75,7 +85,7 @@ namespace Final.Datos
 
                 context.SaveChanges();
             }
-      
+
 
             return;
         }

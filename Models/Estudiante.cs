@@ -29,4 +29,7 @@ public partial class Estudiante
 
     [StringLength(50)]
     public string? Rol { get; set; }
+
+    [InverseProperty("id_estudianteNavigation")]
+    public virtual ICollection<Trabajador_Estudiante> Trabajador_Estudiante { get; set; } = new List<Trabajador_Estudiante>();
 }

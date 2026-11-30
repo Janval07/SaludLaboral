@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Final.Models;
 
+[Index("id_categoria", Name = "IX_Pregunta_id_categoria")]
 public partial class Pregunta
 {
     [Key]

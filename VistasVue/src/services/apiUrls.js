@@ -17,6 +17,7 @@ export default {
     login: baseURL + '/api/login',
     agregarUsuario: baseURL + '/api/AgregarUsuario',
     consultarUsuario: baseURL + '/api/ConsultarUsuario',
+    consultarUsuarios: baseURL + '/api/ConsultarUsuarios',
     eliminarUsuario: baseURL + '/api/EliminarUsuario',
     guardarDatosFormulario: baseURL + '/api/GuardarDatosFormulario',
     guardarRespuestas: baseURL + '/api/GuardarRespuestas',

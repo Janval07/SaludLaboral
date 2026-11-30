@@ -109,9 +109,9 @@ public partial class SaludLaboralContext : DbContext
             entity.Property(e => e.id_estudiante).HasDefaultValueSql("(NULL)");
             entity.Property(e => e.id_trabajador).HasDefaultValueSql("(NULL)");
 
-            entity.HasOne(d => d.id_estudianteNavigation).WithMany().HasConstraintName("fk_estudiante");
+            entity.HasOne(d => d.id_estudianteNavigation).WithMany(p => p.Trabajador_Estudiante).HasConstraintName("fk_estudiante");
 
-            entity.HasOne(d => d.id_trabajadorNavigation).WithMany().HasConstraintName("fk_trabajador");
+            entity.HasOne(d => d.id_trabajadorNavigation).WithMany(p => p.Trabajador_Estudiante).HasConstraintName("fk_trabajador");
         });
 
         modelBuilder.Entity<VistaPreguntas>(entity =>

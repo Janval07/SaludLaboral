@@ -12,6 +12,7 @@ import ConsultaUser from '@/views/Admin/ConsultaUser.vue'
 import EliminarUser from '@/views/Admin/EliminarUser.vue'
 import Informe from '@/views/Admin/Informe.vue'
 import ModificarUser from '@/views/Admin/ModificarUser.vue'
+import GestionUser from '@/views/Admin/GestionUser.vue'
 import InicioAlumno from '@/views/User/InicioAlumno.vue'
 import resultado from '@/views/Admin/resultado.vue'
 import NoAutorizado from '@/views/Admin/NoAutorizado.vue'
@@ -101,6 +102,12 @@ const router = createRouter({
       path: '/modificaruser',
       name: 'modificaruser',
       component: ModificarUser,
+      meta: { requiresAuth: true, requiredRole: 'admin' },
+    },
+    {
+      path: '/gestionuser',
+      name: 'gestionuser',
+      component: GestionUser,
       meta: { requiresAuth: true, requiredRole: 'admin' },
     },
     {

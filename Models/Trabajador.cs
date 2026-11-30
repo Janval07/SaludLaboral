@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Final.Models;
 
+[Index("id_empresa", Name = "IX_Trabajador_id_empresa")]
 public partial class Trabajador
 {
     [Key]
@@ -37,6 +38,9 @@ public partial class Trabajador
 
     [InverseProperty("id_trabajadorNavigation")]
     public virtual ICollection<Formulario> Formulario { get; set; } = new List<Formulario>();
+
+    [InverseProperty("id_trabajadorNavigation")]
+    public virtual ICollection<Trabajador_Estudiante> Trabajador_Estudiante { get; set; } = new List<Trabajador_Estudiante>();
 
     [ForeignKey("id_empresa")]
     [InverseProperty("Trabajador")]
