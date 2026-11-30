@@ -74,5 +74,13 @@ namespace Final.Controllers
             }
 
         }
+        // busca todos los usuarios
+        [HttpGet]
+        [Route("api/ConsultarUsuarios")]
+        public IActionResult ConsultarUsuarios()
+        {
+            var usuarios = new DatosEstudiante().ConsultarUsuarios();
+            return Ok(usuarios);
+        }
     }
 }

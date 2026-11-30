@@ -93,5 +93,16 @@ namespace Final.Datos
             return datosEstudiantes;
         }
 
+        // busca todos los usuarios
+        public List<EntEstudiante> ConsultarUsuarios()
+        {
+            var data = context.Estudiante
+                .AsNoTracking()
+                .ToList();
+            //Convierte los resultados de base de datos a un objeto igual a la tabla
+            List<EntEstudiante> datosEstudiantes = mapperEntity.ToEntity<List<EntEstudiante>>(data);
+            return datosEstudiantes;
+        }
+
     }
 }
