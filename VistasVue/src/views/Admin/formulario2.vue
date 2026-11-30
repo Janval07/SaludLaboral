@@ -1,122 +1,203 @@
 <template>
-  <div id="iniciarsesion">
-    <div class="container mx-auto p-4">
-      <div class="contenedor bg-white p-6 rounded-lg shadow-lg">
-        <h2
-          class="text-2xl font-bold mb-6 text-center"
-          style="font-family: 'DM Sans'; color: #2e4a80"
+  <div id="iniciarsesion" class="questionnaire-page">
+    <div
+      class="card shadow-lg border-0 rounded-4 mx-auto mt-3 mt-md-5 w-100"
+      style="max-width: 800px"
+    >
+      <div class="card-body p-4 p-md-5">
+        <button
+          type="button"
+          class="btn btn-sm btn-link text-muted text-decoration-none px-0 mb-3"
+          :disabled="guardando || enviado"
+          @click="salirCuestionario"
         >
-          Cuestionario
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i>
+          Salir del cuestionario
+        </button>
+
+        <h2 class="fw-bold text-center text-primary mb-4">
+          <i class="bi bi-clipboard2-check me-2" aria-hidden="true"></i>
+          Cuestionario de Valoración
         </h2>
 
-        <div v-if="Preguntas" class="bg-white p-6 rounded-lg">
-          <p class="font-semibold mb-4 text-lg" style="color: #4763b9">
-            {{ Preguntas[idPregunta - 1].categoriaDescripcion }}
-          </p>
-          <p class="mb-4 text-gray-600">Pregunta {{ idPregunta }} de {{ Preguntas.length }} :</p>
-          <p class="font-semibold mb-6 text-lg" style="color: #2e4a80">
-            {{ Preguntas[idPregunta - 1].preguntaDescripcion }}
-          </p>
-
-          <div class="flex flex-col gap-4 mb-6">
-            <div v-for="(option, idx) in Opciones" :key="idx">
-              <div v-if="option.idPregunta == idPregunta">
-                <div v-if="option.opcion == 'Booleano'">
-                  <div class="form-check mb-3">
-                    <input
-                      v-model="Respuesta"
-                      class="form-check-input h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"
-                      type="radio"
-                      :name="'respuesta-' + idPregunta"
-                      :id="'radioSi-' + idx"
-                      value="Si"
-                    />
-                    <label
-                      class="form-check-label inline-block text-gray-800"
-                      :for="'radioSi-' + idx"
-                    >
-                      Si
-                    </label>
-                  </div>
-                  <div class="form-check">
-                    <input
-                      v-model="Respuesta"
-                      class="form-check-input h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"
-                      type="radio"
-                      :name="'respuesta-' + idPregunta"
-                      :id="'radioNo-' + idx"
-                      value="No"
-                    />
-                    <label
-                      class="form-check-label inline-block text-gray-800"
-                      :for="'radioNo-' + idx"
-                    >
-                      No
-                    </label>
-                  </div>
-                </div>
-                <div v-else-if="option.opcion == 'texto'">
-                  <div class="campo">
-                    <label for="usuario" class="block text-gray-700 mb-2">Respuesta</label>
-                    <input
-                      type="text"
-                      id="usuario"
-                      name="usuario"
-                      class="input-usuario w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      v-model="Respuesta"
-                    />
-                  </div>
-                </div>
-                <div v-else>
-                  <div class="form-check me-3 mb-3">
-                    <input
-                      v-model="Respuesta"
-                      class="form-check-input h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"
-                      type="radio"
-                      :name="'respuesta-' + idPregunta"
-                      :id="'radioOption' + idx"
-                      :value="option.opcion === 'Sí' ? 'Si' : option.opcion"
-                    />
-                    <label
-                      class="form-check-label inline-block text-gray-800"
-                      :for="'radioOption' + idx"
-                    >
-                      {{ option.opcion }}
-                    </label>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex justify-between mt-8">
-            <button
-              @click="prevQuestion"
-              :disabled="idPregunta === 0"
-              class="boton bg-gray-400 px-6 py-2 rounded-full disabled:opacity-50 font-medium"
-              style="background-image: linear-gradient(to right, #a0aec0, #718096)"
-            >
-              Anterior
-            </button>
-            <button
-              @click="nextQuestion"
-              :disabled="Preguntas != null && idPregunta === Preguntas.length"
-              class="boton px-6 py-2 rounded-full disabled:opacity-50 font-medium"
-              style="background-image: linear-gradient(to right, #7ca6e2, #4763b8)"
-            >
-              Siguiente
-            </button>
+        <div
+          v-if="feedback"
+          ref="feedbackAlert"
+          class="alert feedback-alert d-flex align-items-start gap-3"
+          :class="`alert-${feedback.variant} feedback-alert-${feedback.variant}`"
+          :role="feedback.variant === 'success' ? 'status' : 'alert'"
+          aria-live="polite"
+          tabindex="-1"
+        >
+          <i class="bi fs-5" :class="feedback.icon" aria-hidden="true"></i>
+          <div>
+            <p class="fw-bold mb-1">{{ feedback.title }}</p>
+            <p class="mb-0">{{ feedback.message }}</p>
           </div>
         </div>
 
-        <button
-          @click="submitAnswers"
-          v-if="Preguntas != null && idPregunta == Preguntas.length"
-          class="boton w-full mt-6 px-6 py-3 rounded-full font-medium"
-          style="background-image: linear-gradient(to right, #7ca6e2, #4763b8)"
-        >
-          Enviar Formulario
-        </button>
+        <div v-if="error" class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+
+        <div v-if="cargando" class="text-center text-muted py-5" role="status">
+          <span
+            class="spinner-border spinner-border-sm text-primary me-2"
+            aria-hidden="true"
+          ></span>
+          Cargando cuestionario...
+        </div>
+
+        <div v-else-if="preguntaActual">
+          <div class="mb-4">
+            <div class="d-flex justify-content-between text-muted small mb-1">
+              <span>Pregunta {{ idPregunta }} de {{ Preguntas.length }}</span>
+              <span>{{ progreso }}% Completado</span>
+            </div>
+            <div
+              class="progress"
+              style="height: 10px"
+              role="progressbar"
+              :aria-valuenow="progreso"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              :aria-label="`Progreso del cuestionario: ${progreso}%`"
+            >
+              <div
+                class="progress-bar bg-primary progress-bar-striped progress-bar-animated"
+                :style="{ width: `${progreso}%` }"
+              ></div>
+            </div>
+          </div>
+
+          <div class="alert alert-info py-2 rounded-pill text-center mb-4">
+            <i class="bi bi-tag-fill me-2" aria-hidden="true"></i>
+            {{ preguntaActual.categoriaDescripcion }}
+          </div>
+
+          <h4 class="text-dark mb-4">{{ preguntaActual.preguntaDescripcion }}</h4>
+
+          <div class="d-flex flex-column gap-3 mb-4">
+            <template v-for="(option, idx) in opcionesActuales" :key="`${option.opcion}-${idx}`">
+              <template v-if="option.opcion === 'Booleano'">
+                <label
+                  class="answer-option list-group-item d-flex align-items-center gap-3 border rounded-3 p-3"
+                  :class="{ 'bg-primary-subtle border-primary': Respuesta === 'Si' }"
+                  :for="`radioSi-${idx}`"
+                >
+                  <input
+                    :id="`radioSi-${idx}`"
+                    v-model="Respuesta"
+                    class="form-check-input flex-shrink-0 m-0"
+                    type="radio"
+                    :name="'respuesta-' + idPregunta"
+                    value="Si"
+                  />
+                  <span class="fw-medium">Sí</span>
+                </label>
+                <label
+                  class="answer-option list-group-item d-flex align-items-center gap-3 border rounded-3 p-3"
+                  :class="{ 'bg-primary-subtle border-primary': Respuesta === 'No' }"
+                  :for="`radioNo-${idx}`"
+                >
+                  <input
+                    :id="`radioNo-${idx}`"
+                    v-model="Respuesta"
+                    class="form-check-input flex-shrink-0 m-0"
+                    type="radio"
+                    :name="'respuesta-' + idPregunta"
+                    value="No"
+                  />
+                  <span class="fw-medium">No</span>
+                </label>
+              </template>
+
+              <div v-else-if="option.opcion === 'texto'" class="mb-1">
+                <label for="text-answer" class="form-label fw-semibold">Respuesta</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                  </span>
+                  <input
+                    id="text-answer"
+                    v-model="Respuesta"
+                    type="text"
+                    class="form-control"
+                    placeholder="Escriba su respuesta aquí..."
+                  />
+                </div>
+              </div>
+
+              <label
+                v-else
+                class="answer-option list-group-item d-flex align-items-center gap-3 border rounded-3 p-3"
+                :class="{
+                  'bg-primary-subtle border-primary':
+                    Respuesta === (option.opcion === 'Sí' ? 'Si' : option.opcion),
+                }"
+                :for="`radioOption-${idx}`"
+              >
+                <input
+                  :id="`radioOption-${idx}`"
+                  v-model="Respuesta"
+                  class="form-check-input flex-shrink-0 m-0"
+                  type="radio"
+                  :name="'respuesta-' + idPregunta"
+                  :value="option.opcion === 'Sí' ? 'Si' : option.opcion"
+                />
+                <span class="fw-medium">{{ option.opcion }}</span>
+              </label>
+            </template>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button
+              type="button"
+              @click="prevQuestion"
+              :disabled="idPregunta <= 1 || guardando || enviado"
+              class="btn btn-outline-secondary rounded-pill px-4"
+            >
+              <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
+              Anterior
+            </button>
+            <button
+              v-if="idPregunta < Preguntas.length"
+              type="button"
+              @click="nextQuestion"
+              :disabled="guardando || enviado"
+              class="btn btn-primary rounded-pill px-4"
+            >
+              Siguiente
+              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button
+            v-if="idPregunta === Preguntas.length"
+            type="button"
+            @click="submitAnswers"
+            :disabled="guardando || enviado"
+            class="btn btn-success w-100 mt-4 py-3 rounded-pill fw-bold shadow-sm"
+          >
+            <span
+              v-if="guardando && !enviado"
+              class="spinner-border spinner-border-sm me-2"
+              aria-hidden="true"
+            ></span>
+            <i v-else class="bi bi-check-circle me-2" aria-hidden="true"></i>
+            {{
+              enviado
+                ? 'Cuestionario enviado'
+                : guardando
+                  ? 'Enviando...'
+                  : 'Finalizar y Enviar Cuestionario'
+            }}
+          </button>
+        </div>
+
+        <div v-else-if="!cargando" class="alert alert-warning mb-0" role="status">
+          No hay preguntas disponibles para este cuestionario.
+        </div>
       </div>
     </div>
   </div>
@@ -130,83 +211,238 @@ export default {
   data() {
     return {
       idPregunta: 1,
-      questions: [],
       answers: [],
       CapturaRespuestas: null,
       Preguntas: null,
       Opciones: null,
       Respuesta: null,
+      cargando: true,
+      guardando: false,
+      error: null,
+      feedback: null,
+      enviado: false,
     }
   },
-  created() {},
+  computed: {
+    preguntaActual() {
+      return this.Preguntas?.[this.idPregunta - 1] ?? null
+    },
+    opcionesActuales() {
+      return (this.Opciones || []).filter((option) => option.idPregunta == this.idPregunta)
+    },
+    progreso() {
+      return this.Preguntas?.length
+        ? Math.round((this.idPregunta / this.Preguntas.length) * 100)
+        : 0
+    },
+  },
+  watch: {
+    Respuesta() {
+      if (this.feedback?.variant === 'warning') {
+        this.feedback = null
+      }
+    },
+  },
   methods: {
-    async nextQuestion() {
-      var CapRes = {
+    async guardarRespuestaActual() {
+      const formulario = this.CapturaRespuestas?.formulario ?? this.CapturaRespuestas?.Formulario
+      const datosFormulario = formulario?.[0]
+      const fecha = datosFormulario?.fecha ?? datosFormulario?.Fecha
+
+      if (!fecha) {
+        this.error = 'No se encontró la fecha del formulario. Regresa y selecciónala de nuevo.'
+        return false
+      }
+
+      const capRes = {
         Id_formulario: 0,
-        Folio: this.CapturaRespuestas.formulario[0].folio,
-        Fecha: this.CapturaRespuestas.formulario[0].fecha,
+        Folio: datosFormulario.folio ?? datosFormulario.Folio,
+        Fecha: fecha,
         Respuesta: this.Respuesta,
         Id_trabajador: this.CapturaRespuestas.trabajador.id_trabajador,
         Id_pregunta: this.idPregunta,
       }
 
-      const res = await api.apiRequest('post', url.guardarRespuestas, CapRes)
+      const res = await api.apiRequest('post', url.guardarRespuestas, capRes)
       if (res > 0) {
-        if (this.idPregunta <= this.Preguntas.length - 1) {
-          this.idPregunta++
+        this.answers[this.idPregunta] = this.Respuesta
+        this.error = null
+        return true
+      }
 
-          //Limpiar respuestas
-          this.Respuesta = null
+      this.error = 'No fue posible guardar la respuesta. Inténtalo de nuevo.'
+      return false
+    },
+    async nextQuestion() {
+      if (this.guardando) return
+
+      this.guardando = true
+      try {
+        if ((await this.guardarRespuestaActual()) && this.idPregunta < this.Preguntas.length) {
+          this.idPregunta++
+          this.Respuesta = this.answers[this.idPregunta] ?? null
         }
+      } catch (error) {
+        this.error = error.message || 'Ocurrió un error al guardar la respuesta.'
+      } finally {
+        this.guardando = false
       }
     },
     prevQuestion() {
-      if (this.idPregunta > 0) {
+      if (this.idPregunta > 1) {
         this.idPregunta--
+        this.Respuesta = this.answers[this.idPregunta] ?? null
+        this.error = null
       }
     },
-    submitAnswers() {
-      if (this.Respuesta == null) {
-        alert('Responde la ultima pregunta!')
+    async submitAnswers() {
+      if (this.Respuesta == null || String(this.Respuesta).trim() === '') {
+        this.feedback = {
+          variant: 'warning',
+          icon: 'bi-exclamation-circle-fill',
+          title: 'Respuesta pendiente',
+          message: 'Contesta la última pregunta antes de enviar el cuestionario.',
+        }
+        this.$nextTick(() => this.$refs.feedbackAlert?.focus())
         return
       }
-      alert('¡Respuestas enviadas!')
-      //Borrar datos de local
+      if (this.guardando || this.enviado) return
 
-      this.nextQuestion()
-      localStorage.removeItem('DatosFormulario')
-      this.$router.push('/')
+      this.guardando = true
+      try {
+        if (!(await this.guardarRespuestaActual())) return
+
+        this.feedback = {
+          variant: 'success',
+          icon: 'bi-check-circle-fill',
+          title: 'Cuestionario enviado',
+          message: 'Tus respuestas se guardaron correctamente. Te estamos redirigiendo.',
+        }
+        this.enviado = true
+        localStorage.removeItem('DatosFormulario')
+        await this.$nextTick()
+        this.$refs.feedbackAlert?.focus()
+        await new Promise((resolve) => setTimeout(resolve, 1600))
+        await this.$router.push('/')
+      } catch (error) {
+        this.error = error.message || 'Ocurrió un error al enviar el cuestionario.'
+      } finally {
+        this.guardando = false
+      }
+    },
+    salirCuestionario() {
+      if (confirm('¿Seguro que quieres salir? Perderás las respuestas no guardadas.')) {
+        this.$router.push('/')
+      }
     },
   },
-
   beforeCreate() {
-    var session = JSON.parse(localStorage.getItem('DatosFormulario'))
+    const session = JSON.parse(localStorage.getItem('DatosFormulario'))
 
     if (session == null) {
       this.$router.push('/')
     }
   },
-
   async mounted() {
-    // Recuperar los datos del formulario
-    //console.log(this.Preguntas)
-    //Obtener Preguntas
     this.CapturaRespuestas = JSON.parse(localStorage.getItem('DatosFormulario'))
 
-    console.log(this.CapturaRespuestas)
-
-    //Obtener Preguntas
-    const res = await api.apiRequest('post', url.obtenerPreguntas, this.CapturaRespuestas)
-    //console.log(res)
-    // Se asigna resultado a variable pregunta
-    this.Preguntas = res
-
-    //Consultar Opciones
-    const op = await api.apiRequest('get', url.obtenerOpciones)
-    // Se asigna resultado a variable opciones
-    this.Opciones = op
-
-    //console.log(this.Opciones)
+    try {
+      this.Preguntas = await api.apiRequest('post', url.obtenerPreguntas, this.CapturaRespuestas)
+      this.Opciones = await api.apiRequest('get', url.obtenerOpciones)
+    } catch (error) {
+      this.error = error.message || 'No fue posible cargar el cuestionario.'
+    } finally {
+      this.cargando = false
+    }
   },
 }
 </script>
+
+<style scoped>
+#iniciarsesion {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  margin: 0;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  background-color: hsl(0, 0%, 100%);
+  background-image:
+    radial-gradient(
+      800px circle at 100% 0%,
+      hsl(211, 58%, 92%) 15%,
+      hsl(210, 86%, 97%) 35%,
+      hsl(223, 91%, 95%) 75%,
+      hsl(214, 100%, 99%) 80%,
+      transparent 100%
+    ),
+    radial-gradient(
+      600px circle at 0% 100%,
+      hsl(202, 46%, 92%) 15%,
+      hsl(0, 0%, 100%) 35%,
+      hsl(210, 100%, 96%) 75%,
+      hsl(216, 100%, 99%) 80%,
+      transparent 100%
+    );
+}
+
+.answer-option {
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
+}
+
+.answer-option:hover {
+  background-color: var(--bs-light);
+  border-color: var(--bs-primary) !important;
+}
+
+.answer-option:focus-within {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.feedback-alert {
+  border: 0;
+  border-left: 0.3rem solid currentColor;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.35rem 1rem rgba(33, 37, 41, 0.08);
+  animation: feedback-enter 0.2s ease-out;
+}
+
+.feedback-alert-warning {
+  border-left-color: var(--bs-warning);
+}
+
+.feedback-alert-success {
+  border-left-color: var(--bs-success);
+}
+
+@keyframes feedback-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 575.98px) {
+  #iniciarsesion {
+    padding: 1rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-alert {
+    animation: none;
+  }
+}
+</style>
