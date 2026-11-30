@@ -78,8 +78,7 @@
               <i class="bi bi-people display-4 mb-3 text-success" aria-hidden="true"></i>
               <h5 class="card-title">Administrar usuarios</h5>
               <router-link
-                to="/AdminUser"
-                target="mainFrame"
+                to="/GestionUser"
                 class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
               >
                 <i class="bi bi-people me-2" aria-hidden="true"></i>

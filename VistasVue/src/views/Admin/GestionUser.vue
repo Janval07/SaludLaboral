@@ -12,40 +12,42 @@
 
   <main class="gestion-page">
     <div class="gestion-container">
-      <router-link to="/AdminUser" class="btn btn-outline-secondary rounded-pill mb-4">
+      <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill mb-4">
         <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
         Regresar
       </router-link>
 
       <section class="card shadow-sm border-0 rounded-4">
         <div class="card-body p-3 p-md-4">
-          <header
-            class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4"
-          >
-            <div>
+          <header class="mb-4">
+            <div class="mb-4">
               <h1 class="page-title mb-1">Estudiantes</h1>
               <p class="page-subtitle mb-0">Consulta y administra los usuarios registrados.</p>
             </div>
 
-            <div class="d-flex flex-column flex-sm-row gap-2">
-              <button type="button" class="btn btn-primary rounded-pill px-4" @click="abrirAlta">
-                <i class="bi bi-person-plus me-2" aria-hidden="true"></i>
-                Agregar usuario
+            <div class="gestion-toolbar">
+              <button type="button" class="btn-add-user" @click="abrirAlta">
+                <span class="add-user-icon" aria-hidden="true">
+                  <i class="bi bi-person-plus-fill"></i>
+                </span>
+                <span>Agregar usuario</span>
               </button>
 
-              <form class="search-form d-flex gap-2" role="search" @submit.prevent="buscar">
+              <form class="search-form" role="search" @submit.prevent="buscar">
                 <label class="visually-hidden" for="buscar-estudiante">Buscar estudiante</label>
-                <input
-                  id="buscar-estudiante"
-                  v-model.trim="busqueda"
-                  type="search"
-                  class="form-control"
-                  placeholder="Nombre o apellido"
-                />
-                <button type="submit" class="btn btn-primary px-4">
-                  <i class="bi bi-search me-1" aria-hidden="true"></i>
-                  Buscar
-                </button>
+                <div class="input-group search-control">
+                  <input
+                    id="buscar-estudiante"
+                    v-model.trim="busqueda"
+                    type="search"
+                    class="form-control search-input"
+                    placeholder="Nombre o apellido"
+                  />
+                  <button type="submit" class="btn-search">
+                    <i class="bi bi-search me-2" aria-hidden="true"></i>
+                    Buscar
+                  </button>
+                </div>
               </form>
             </div>
           </header>
@@ -705,8 +707,97 @@ export default {
   color: #64748b;
 }
 
+.gestion-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #e6edf5;
+  border-radius: 1rem;
+  background: #f8fafc;
+}
+
+.btn-add-user,
+.btn-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: #fff;
+  font-weight: 700;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-add-user {
+  gap: 0.7rem;
+  padding: 0.55rem 1.2rem 0.55rem 0.65rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #0d6efd, #2458c6);
+  box-shadow: 0 5px 14px rgba(13, 110, 253, 0.2);
+}
+
+.add-user-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 1.05rem;
+}
+
+.btn-add-user:hover,
+.btn-search:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-add-user:hover {
+  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.28);
+}
+
+.btn-add-user:focus-visible,
+.btn-search:focus-visible {
+  outline: 3px solid rgba(13, 110, 253, 0.3);
+  outline-offset: 3px;
+}
+
 .search-form {
-  min-width: min(100%, 360px);
+  width: min(100%, 410px);
+}
+
+.search-control {
+  min-height: 48px;
+}
+
+.search-input {
+  min-width: 0;
+  padding-inline: 1rem;
+  border-color: #d7e0eb;
+  border-radius: 0.75rem 0 0 0.75rem !important;
+}
+
+.search-input:focus {
+  z-index: 1;
+  border-color: #8bb9ff;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+}
+
+.btn-search {
+  padding: 0 1.25rem;
+  border: 1px solid #0d6efd;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #0d6efd;
+  white-space: nowrap;
+}
+
+.btn-search:hover {
+  background: #0b5ed7;
 }
 
 .gestion-table thead th {
@@ -759,8 +850,14 @@ export default {
     padding: 1.5rem 0.75rem 2rem;
   }
 
+  .gestion-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .btn-add-user,
   .search-form {
-    min-width: 0;
+    width: 100%;
   }
 }
 </style>

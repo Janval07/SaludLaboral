@@ -7,11 +7,7 @@ import formulario from '@/views/Admin/formulario.vue'
 import formulario2 from '@/views/Admin/formulario2.vue'
 import ayuda from '@/views/Admin/ayuda.vue'
 import AdminUser from '@/views/Admin/AdminUser.vue'
-import AgregarUser from '@/views/Admin/AgregarUser.vue'
-import ConsultaUser from '@/views/Admin/ConsultaUser.vue'
-import EliminarUser from '@/views/Admin/EliminarUser.vue'
 import Informe from '@/views/Admin/Informe.vue'
-import ModificarUser from '@/views/Admin/ModificarUser.vue'
 import GestionUser from '@/views/Admin/GestionUser.vue'
 import InicioAlumno from '@/views/User/InicioAlumno.vue'
 import resultado from '@/views/Admin/resultado.vue'
@@ -75,33 +71,9 @@ const router = createRouter({
       meta: { requiresAuth: true, requiredRole: 'admin' },
     },
     {
-      path: '/agregaruser',
-      name: 'agregaruser',
-      component: AgregarUser,
-      meta: { requiresAuth: true, requiredRole: 'admin' },
-    },
-    {
-      path: '/consultauser',
-      name: 'consultauser',
-      component: ConsultaUser,
-      meta: { requiresAuth: true, requiredRole: 'admin' },
-    },
-    {
-      path: '/eliminaruser',
-      name: 'eliminaruser',
-      component: EliminarUser,
-      meta: { requiresAuth: true, requiredRole: 'admin' },
-    },
-    {
       path: '/informe',
       name: 'informe',
       component: Informe,
-      meta: { requiresAuth: true, requiredRole: 'admin' },
-    },
-    {
-      path: '/modificaruser',
-      name: 'modificaruser',
-      component: ModificarUser,
       meta: { requiresAuth: true, requiredRole: 'admin' },
     },
     {
