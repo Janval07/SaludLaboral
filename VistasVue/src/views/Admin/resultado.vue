@@ -1,59 +1,99 @@
 <template>
   <div>
-    <nav class="navbar sticky-top navbar-expand-sm navbar-dark">
-      <div class="container-fluid">
-        <div class="navbar-center">
-          <a class="navbar-brand ms-2" href="#">
-            <span class="web-color ms-2">Información de Trabajadores</span>
-          </a>
-        </div>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mynavbar"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
+    <div class="card shadow-lg border-0 rounded-4 mx-auto mt-4" style="max-width: 95%">
+      <div class="card-header bg-white border-bottom-0 pt-4">
+        <h4 class="fw-bold text-primary">
+          <i class="bi bi-table me-2"></i>Información de Trabajadores
+        </h4>
+        <router-link to="/informe" class="btn btn-sm btn-light text-secondary rounded-pill">
+          <i class="bi bi-arrow-left me-1"></i>Regresar
+        </router-link>
       </div>
-    </nav>
 
-    <br />
-    <!-- DataGrid (Tabla) -->
+      <div class="card-body">
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input
+                v-model="busqueda"
+                type="search"
+                class="form-control"
+                placeholder="Buscar por nombre o apellido"
+                aria-label="Buscar por nombre o apellido"
+              />
+            </div>
+          </div>
+          <div class="col-md-3">
+            <select v-model="filtroSexo" class="form-select" aria-label="Filtrar por sexo">
+              <option value="">Todos los sexos</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select
+              v-model="filtroValoracion"
+              class="form-select"
+              aria-label="Filtrar por valoración"
+            >
+              <option value="">Todas las valoraciones</option>
+              <option value="Positiva">Positiva</option>
+              <option value="Negativa">Negativa</option>
+            </select>
+          </div>
+        </div>
 
-    <div class="table-responsive">
-      <table class="table table-hover table-bordered rounded-lg overflow-hidden shadow-lg">
-        <thead class="table-header">
-          <tr>
-            <th>#</th>
-            <th>Nombre</th>
-            <th>Apellido</th>
-            <th>Edad</th>
-            <th>Sexo</th>
-            <th>Estado Civil</th>
-            <th>Escolaridad</th>
-            <th>% Valoración</th>
-            <th>Valoración</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(trabajador, index) in trabajadores" :key="index" class="table-row">
-            <td>{{ index + 1 }}</td>
-            <td>{{ trabajador.nombre }}</td>
-            <td>{{ trabajador.apellidos }}</td>
-            <td>{{ trabajador.edad }}</td>
-            <td>{{ trabajador.sexo }}</td>
-            <td>{{ trabajador.estado_Civil }}</td>
-            <td>{{ trabajador.escolaridad }}</td>
-            <td>{{ trabajador.porcentajeValoracion }}%</td>
-            <td>{{ trabajador.resultadoValoracion }}</td>
-          </tr>
-        </tbody>
-      </table>
+        <div class="table-responsive">
+          <table class="table table-hover table-bordered rounded-lg overflow-hidden shadow-lg">
+            <thead class="table-header">
+              <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Edad</th>
+                <th>Sexo</th>
+                <th>Estado Civil</th>
+                <th>Escolaridad</th>
+                <th>% Valoración</th>
+                <th>Valoración</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="(trabajador, index) in trabajadoresFiltrados"
+                :key="index"
+                class="table-row"
+              >
+                <td>{{ index + 1 }}</td>
+                <td>{{ trabajador.nombre }}</td>
+                <td>{{ trabajador.apellidos }}</td>
+                <td>{{ trabajador.edad }}</td>
+                <td>{{ trabajador.sexo }}</td>
+                <td>{{ trabajador.estado_Civil }}</td>
+                <td>{{ trabajador.escolaridad }}</td>
+                <td>{{ Number(trabajador.porcentajeValoracion).toFixed(2) }}%</td>
+                <td>
+                  <span
+                    class="badge"
+                    :class="
+                      trabajador.resultadoValoracion === 'Positiva' ? 'bg-success' : 'bg-danger'
+                    "
+                  >
+                    {{ trabajador.resultadoValoracion }}
+                  </span>
+                </td>
+              </tr>
+              <tr v-if="trabajadoresFiltrados.length === 0">
+                <td colspan="9" class="text-center text-muted py-4">
+                  No se encontraron trabajadores.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-    <br />
-
-    <p><router-link to="/informe" class="regresar"> Regresar </router-link></p>
   </div>
 </template>
 
@@ -66,11 +106,31 @@ export default {
   data() {
     return {
       trabajadores: [],
+      busqueda: '',
+      filtroSexo: '',
+      filtroValoracion: '',
     }
+  },
+  computed: {
+    trabajadoresFiltrados() {
+      const busqueda = this.busqueda.trim().toLocaleLowerCase()
+
+      return this.trabajadores.filter((trabajador) => {
+        const coincideBusqueda =
+          !busqueda ||
+          `${trabajador.nombre || ''} ${trabajador.apellidos || ''}`
+            .toLocaleLowerCase()
+            .includes(busqueda)
+        const coincideSexo = !this.filtroSexo || trabajador.sexo === this.filtroSexo
+        const coincideValoracion =
+          !this.filtroValoracion || trabajador.resultadoValoracion === this.filtroValoracion
+
+        return coincideBusqueda && coincideSexo && coincideValoracion
+      })
+    },
   },
   methods: {},
   async mounted() {
-
     console.log(url.consultarTrabajador)
     const res = await api.apiRequest('post', url.consultarTrabajador, {})
     this.trabajadores = res
@@ -127,7 +187,4 @@ export default {
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
-.navbar-toggler-icon {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
 </style>
