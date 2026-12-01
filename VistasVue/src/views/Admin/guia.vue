@@ -1,11 +1,12 @@
 <template>
+  <SiteNavbar title="GUÍA DE EVALUACIÓN" icon="bi-book" />
   <div class="container my-5 guia-page">
     <div class="row justify-content-center">
-      <div class="col-md-10">
+      <div class="col-12 col-md-10">
         <div class="card border-0 shadow-lg rounded-4">
           <div class="card-body p-4 p-md-5">
             <div class="d-flex justify-content-start mb-3">
-              <router-link :to="homeRoute" class="btn btn-outline-secondary rounded-pill px-4">
+              <router-link :to="homeRoute" class="btn btn-outline-secondary rounded-pill px-4 py-2">
                 <i class="bi bi-arrow-left me-2"></i>Regresar
               </router-link>
             </div>
@@ -27,7 +28,7 @@
             <div class="d-flex justify-content-center mt-4">
               <a
                 href="/doc/evaluacion.pdf"
-                class="btn btn-primary rounded-pill px-4 shadow-sm"
+                class="btn btn-primary rounded-pill px-4 py-2 shadow-sm"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -42,7 +43,10 @@
 </template>
 
 <script>
+import SiteNavbar from '@/components/SiteNavbar.vue'
+
 export default {
+  components: { SiteNavbar },
   computed: {
     homeRoute() {
       const session = JSON.parse(localStorage.getItem('userSession') || 'null')

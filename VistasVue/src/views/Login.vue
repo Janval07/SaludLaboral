@@ -14,7 +14,7 @@
     </header>
   </div>
 
-  <nav class="navbar sticky-top navbar-expand-sm navbar-white">
+  <nav class="navbar sticky-top navbar-expand-md navbar-white site-navbar">
     <div class="container-fluid">
       <a class="navbar-brand ms-2" href="#">
         <img
@@ -30,14 +30,20 @@
         class="navbar-toggler"
         type="button"
         data-bs-toggle="collapse"
-        data-bs-target="#mynavbar"
+        data-bs-target="#login-navbar-menu"
+        aria-controls="login-navbar-menu"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación"
       >
-        <span class="navbar-toggler-icon"></span>
+        <i class="bi bi-list" aria-hidden="true"></i>
       </button>
-      <div class="collapse navbar-collapse" id="mynavbar">
+      <div class="collapse navbar-collapse" id="login-navbar-menu">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item">
-            <a class="nav-link" href="#iniciarsesion">Iniciar Sesión</a>
+            <a class="nav-link" href="#iniciarsesion">
+              <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>
+              Iniciar Sesión
+            </a>
           </li>
         </ul>
       </div>
@@ -53,18 +59,22 @@
         class="active"
         aria-current="true"
         aria-label="Slide 1"
-      ></button>
+      >
+        <i class="bi bi-circle-fill" aria-hidden="true"></i>
+      </button>
       <button
         type="button"
         data-bs-target="#carouselExampleCaptions"
         data-bs-slide-to="1"
         aria-label="Slide 2"
-      ></button>
+      >
+        <i class="bi bi-circle-fill" aria-hidden="true"></i>
+      </button>
     </div>
     <div class="carousel-inner">
       <div class="carousel-item active">
         <img src="../assets/img/01C.png" class="d-block w-100" alt="..." />
-        <div class="carousel-caption d-none d-md-block">
+        <div class="carousel-caption">
           <h5 class="programacion">Prácticas de Enfermería</h5>
           <h5 class="intro">Salud Laboral</h5>
           <p class="carousel-02">
@@ -77,7 +87,7 @@
       </div>
       <div class="carousel-item">
         <img src="../assets/img/02C.png" class="d-block w-100" alt="..." />
-        <div class="carousel-caption d-none d-md-block">
+        <div class="carousel-caption">
           <h5>Departamento</h5>
           <h5 class="programacion">de Enfermería</h5>
           <p class="carousel-02">
@@ -94,7 +104,7 @@
         data-bs-target="#carouselExampleCaptions"
         data-bs-slide="prev"
       >
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
         <span class="visually-hidden">Previous</span>
       </button>
       <button
@@ -103,7 +113,7 @@
         data-bs-target="#carouselExampleCaptions"
         data-bs-slide="next"
       >
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
         <span class="visually-hidden">Next</span>
       </button>
     </div>
@@ -115,7 +125,9 @@
         <div class="col-12 col-md-8 col-lg-6">
           <div class="card login-card border-0 shadow-lg">
             <div class="card-body p-4 p-md-5">
-              <div class="d-flex justify-content-center align-items-center gap-3 mb-4 login-brand-logos">
+              <div
+                class="d-flex justify-content-center align-items-center gap-3 mb-4 login-brand-logos"
+              >
                 <img
                   src="../assets/img/uaa.png"
                   alt="Universidad Autónoma de Aguascalientes"
@@ -129,7 +141,7 @@
               </div>
 
               <div class="text-center mb-4">
-                <h1 class="h3 fw-bold mb-2 login-title">Bienvenido</h1>
+                <h1 class="fw-bold mb-2 login-title">Bienvenido</h1>
                 <p class="text-secondary mb-0">Ingresa tus credenciales para continuar.</p>
               </div>
 
@@ -181,6 +193,7 @@
                 <button
                   type="submit"
                   class="btn btn-primary w-100 py-2 rounded-pill shadow-sm login-submit"
+                  :disabled="!isEnabled"
                 >
                   <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Ingresar
                 </button>
@@ -196,6 +209,7 @@
 <script>
 import api from '@/services/api'
 import url from '@/services/apiUrls'
+import { notify } from '@/services/notifications'
 
 export default {
   name: 'App',
@@ -209,31 +223,31 @@ export default {
   methods: {
     async login() {
       if (!this.usuario || !this.contrasena) {
-        alert('Por favor, llene todos los campos')
+        notify('Por favor, llene todos los campos.', 'danger')
         return
       }
 
       this.isEnabled = false
-      var Estudiante = {
+      const Estudiante = {
         id_estudiante: this.usuario,
         contrasena: this.contrasena,
       }
-      
-      const res = await api.apiRequest('post', url.login, Estudiante)
 
-      // this.isEnabled = true
-      if (res.rol == 'user' || res.rol == 'admin') {
-        localStorage.setItem('userSession', JSON.stringify(res))
+      try {
+        const res = await api.apiRequest('post', url.login, Estudiante)
 
-        if (res.rol == 'user') {
-          this.$router.push({ name: 'inicioalumno' })
-        } else if (res.rol == 'admin') {
-          this.$router.push({ name: 'inicioadmin' })
+        if (res?.rol === 'user' || res?.rol === 'admin') {
+          localStorage.setItem('userSession', JSON.stringify(res))
+          notify('Inicio de sesión correcto.')
+          this.$router.push({ name: res.rol === 'user' ? 'inicioalumno' : 'inicioadmin' })
+          return
         }
+        notify('El usuario o la contraseña no son válidos.', 'danger')
+      } catch (error) {
+        notify(error.message || 'No fue posible iniciar sesión.', 'danger')
+      } finally {
+        this.isEnabled = true
       }
-
-      // console.log('datos')
-      // console.log(res.data)
     },
   },
 }
@@ -256,7 +270,7 @@ export default {
 }
 
 .login-section > .container {
-  padding: 0;
+  padding: 0 12px;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -311,9 +325,92 @@ export default {
   font-weight: 600;
 }
 
+.carousel-indicators [data-bs-target] {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  text-indent: 0;
+}
+
+.carousel-indicators [data-bs-target] i {
+  font-size: 0.55rem;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 3rem;
+  background: transparent;
+  color: #fff;
+  font-size: 1.75rem;
+}
+
+.carousel-control-prev {
+  left: 0 !important;
+}
+
+.carousel-control-next {
+  right: 0;
+}
+
+.carousel-caption h5 {
+  margin-bottom: 0.35rem;
+  color: #233f5b;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+.carousel-caption p {
+  margin-top: 0.75rem;
+  color: #334155;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+  text-align: left !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :global(html) {
     scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .carousel-caption {
+    position: static;
+    inset: auto;
+    width: 100%;
+    padding: 1.25rem 1.25rem 3rem;
+    transform: none;
+    background: #f8fbff;
+    color: #233f5b;
+    text-align: left !important;
+  }
+
+  .carousel-caption h5 {
+    font-size: 21px !important;
+  }
+
+  .carousel-caption p {
+    margin-top: 0.65rem;
+    font-size: 16px !important;
+  }
+
+  .carousel-indicators [data-bs-target] {
+    color: #162b61;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    top: 0;
+    bottom: auto;
+    height: 44.5vw;
+    color: #162b61;
   }
 }
 

@@ -1,18 +1,9 @@
 <template>
-  <nav class="navbar sticky-top navbar-expand-sm bg-white shadow-sm gestion-navbar">
-    <div class="container-fluid">
-      <a class="navbar-brand ms-2" href="#">
-        <span class="web-color">
-          <i class="bi bi-people me-2" aria-hidden="true"></i>
-          GESTIÓN DE USUARIOS
-        </span>
-      </a>
-    </div>
-  </nav>
+  <SiteNavbar title="GESTIÓN DE USUARIOS" icon="bi-people" />
 
   <main class="gestion-page">
     <div class="gestion-container">
-      <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill mb-4">
+      <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill px-4 py-2 mb-4">
         <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
         Regresar
       </router-link>
@@ -26,11 +17,13 @@
             </div>
 
             <div class="gestion-toolbar">
-              <button type="button" class="btn-add-user" @click="abrirAlta">
-                <span class="add-user-icon" aria-hidden="true">
-                  <i class="bi bi-person-plus-fill"></i>
-                </span>
-                <span>Agregar usuario</span>
+              <button
+                type="button"
+                class="btn btn-primary rounded-pill px-4 py-2"
+                @click="abrirAlta"
+              >
+                <i class="bi bi-person-plus-fill me-2" aria-hidden="true"></i>
+                Agregar usuario
               </button>
 
               <form class="search-form" role="search" @submit.prevent="buscar">
@@ -43,7 +36,7 @@
                     class="form-control search-input"
                     placeholder="Nombre o apellido"
                   />
-                  <button type="submit" class="btn-search">
+                  <button type="submit" class="btn btn-primary rounded-pill px-4 py-2">
                     <i class="bi bi-search me-2" aria-hidden="true"></i>
                     Buscar
                   </button>
@@ -52,23 +45,13 @@
             </div>
           </header>
 
-          <div v-if="mensaje" class="alert alert-success alert-dismissible fade show" role="status">
-            {{ mensaje }}
+          <div v-if="errorCarga" class="d-flex justify-content-center mb-3">
             <button
               type="button"
-              class="btn-close"
-              aria-label="Cerrar"
-              @click="mensaje = ''"
-            ></button>
-          </div>
-
-          <div
-            v-if="errorCarga"
-            class="alert alert-danger d-flex justify-content-between align-items-center"
-            role="alert"
-          >
-            <span>{{ errorCarga }}</span>
-            <button type="button" class="btn btn-sm btn-outline-danger" @click="cargarUsuarios">
+              class="btn btn-outline-danger rounded-pill px-4 py-2"
+              @click="cargarUsuarios"
+            >
+              <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
               Reintentar
             </button>
           </div>
@@ -118,7 +101,7 @@
                     <div class="d-inline-flex gap-2">
                       <button
                         type="button"
-                        class="btn btn-sm btn-outline-warning action-button"
+                        class="btn btn-sm btn-outline-primary action-button"
                         :aria-label="`Modificar a ${usuario.Nombre} ${usuario.Apellidos}`"
                         title="Modificar"
                         @click="abrirEdicion(usuario)"
@@ -162,7 +145,7 @@
               </span>
               <button
                 type="button"
-                class="btn btn-sm btn-outline-secondary"
+                class="btn btn-sm btn-outline-secondary page-control"
                 aria-label="Página anterior"
                 :disabled="paginaActual <= 1"
                 @click="paginaActual--"
@@ -171,7 +154,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-sm btn-outline-secondary"
+                class="btn btn-sm btn-outline-secondary page-control"
                 aria-label="Página siguiente"
                 :disabled="paginaActual >= totalPaginas"
                 @click="paginaActual++"
@@ -208,12 +191,9 @@
                     Completa los datos para registrar un usuario.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  class="btn-close"
-                  aria-label="Cerrar"
-                  @click="cerrarModal"
-                ></button>
+                <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModal">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
               </div>
               <div class="modal-body pt-4">
                 <div class="row g-3">
@@ -278,19 +258,17 @@
                     </select>
                   </div>
                 </div>
-                <p v-if="errorModal" class="alert alert-danger mt-3 mb-0" role="alert">
-                  {{ errorModal }}
-                </p>
               </div>
               <div class="modal-footer border-0 pt-0">
                 <button
                   type="button"
-                  class="btn btn-outline-secondary rounded-pill px-4"
+                  class="btn btn-outline-secondary rounded-pill px-4 py-2"
                   @click="cerrarModal"
                 >
+                  <i class="bi bi-x-circle me-2" aria-hidden="true"></i>
                   Cancelar
                 </button>
-                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                <button type="submit" class="btn btn-primary rounded-pill px-4 py-2">
                   Continuar
                   <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
                 </button>
@@ -309,19 +287,19 @@
                 <strong>{{ formulario.Nombre }} {{ formulario.Apellidos }}</strong> (ID
                 {{ formulario.Id_estudiante }}).
               </p>
-              <p v-if="errorModal" class="alert alert-danger" role="alert">{{ errorModal }}</p>
               <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
                 <button
                   type="button"
-                  class="btn btn-outline-secondary rounded-pill px-4"
+                  class="btn btn-outline-secondary rounded-pill px-4 py-2"
                   :disabled="guardando"
                   @click="modal = 'alta'"
                 >
+                  <i class="bi bi-pencil me-2" aria-hidden="true"></i>
                   Revisar datos
                 </button>
                 <button
                   type="button"
-                  class="btn btn-primary rounded-pill px-4"
+                  class="btn btn-primary rounded-pill px-4 py-2"
                   :disabled="guardando"
                   @click="confirmarAlta"
                 >
@@ -331,6 +309,7 @@
                     aria-hidden="true"
                   ></span>
                   Sí, registrar
+                  <i class="bi bi-check-circle ms-2" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -345,12 +324,9 @@
                     Actualiza los datos del usuario seleccionado.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  class="btn-close"
-                  aria-label="Cerrar"
-                  @click="cerrarModal"
-                ></button>
+                <button type="button" class="btn-close" aria-label="Cerrar" @click="cerrarModal">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
               </div>
               <div class="modal-body pt-4">
                 <div class="row g-3">
@@ -418,22 +394,20 @@
                     </select>
                   </div>
                 </div>
-                <p v-if="errorModal" class="alert alert-danger mt-3 mb-0" role="alert">
-                  {{ errorModal }}
-                </p>
               </div>
               <div class="modal-footer border-0 pt-0">
                 <button
                   type="button"
-                  class="btn btn-outline-secondary rounded-pill px-4"
+                  class="btn btn-outline-secondary rounded-pill px-4 py-2"
                   :disabled="guardando"
                   @click="cerrarModal"
                 >
+                  <i class="bi bi-x-circle me-2" aria-hidden="true"></i>
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  class="btn btn-primary rounded-pill px-4"
+                  class="btn btn-primary rounded-pill px-4 py-2"
                   :disabled="guardando"
                 >
                   <span
@@ -442,6 +416,7 @@
                     aria-hidden="true"
                   ></span>
                   Guardar cambios
+                  <i class="bi bi-save ms-2" aria-hidden="true"></i>
                 </button>
               </div>
             </form>
@@ -459,19 +434,19 @@
                   >{{ usuarioSeleccionado?.Nombre }} {{ usuarioSeleccionado?.Apellidos }}</strong
                 >. Esta acción no se puede deshacer.
               </p>
-              <p v-if="errorModal" class="alert alert-danger" role="alert">{{ errorModal }}</p>
               <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
                 <button
                   type="button"
-                  class="btn btn-outline-secondary rounded-pill px-4"
+                  class="btn btn-outline-secondary rounded-pill px-4 py-2"
                   :disabled="guardando"
                   @click="cerrarModal"
                 >
+                  <i class="bi bi-x-circle me-2" aria-hidden="true"></i>
                   Cancelar
                 </button>
                 <button
                   type="button"
-                  class="btn btn-danger rounded-pill px-4"
+                  class="btn btn-danger rounded-pill px-4 py-2"
                   :disabled="guardando"
                   @click="confirmarBaja"
                 >
@@ -481,6 +456,7 @@
                     aria-hidden="true"
                   ></span>
                   Sí, eliminar
+                  <i class="bi bi-trash3 ms-2" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -492,8 +468,10 @@
 </template>
 
 <script>
+import SiteNavbar from '@/components/SiteNavbar.vue'
 import api from '@/services/api'
 import url from '@/services/apiUrls'
+import { notify } from '@/services/notifications'
 
 const usuarioVacio = () => ({
   Id_estudiante: null,
@@ -506,6 +484,7 @@ const usuarioVacio = () => ({
 
 export default {
   name: 'GestionUser',
+  components: { SiteNavbar },
   data() {
     return {
       usuarios: [],
@@ -515,8 +494,6 @@ export default {
       cargando: false,
       guardando: false,
       errorCarga: '',
-      errorModal: '',
-      mensaje: '',
       modal: '',
       formulario: usuarioVacio(),
       usuarioSeleccionado: null,
@@ -583,6 +560,7 @@ export default {
         this.paginaActual = Math.min(this.paginaActual, this.totalPaginas)
       } catch (error) {
         this.errorCarga = error.message || 'No se pudieron cargar los usuarios.'
+        notify(this.errorCarga, 'danger')
       } finally {
         this.cargando = false
       }
@@ -592,52 +570,46 @@ export default {
     },
     abrirAlta() {
       this.formulario = usuarioVacio()
-      this.errorModal = ''
       this.modal = 'alta'
     },
     abrirEdicion(usuario) {
       this.usuarioSeleccionado = usuario
       this.formulario = { ...usuario }
-      this.errorModal = ''
       this.modal = 'edicion'
     },
     abrirBaja(usuario) {
       this.usuarioSeleccionado = usuario
-      this.errorModal = ''
       this.modal = 'baja'
     },
     prepararAlta() {
       if (!this.$refs.formAlta.reportValidity()) return
-      this.errorModal = ''
       this.modal = 'confirmar-alta'
     },
     async confirmarAlta() {
       this.guardando = true
-      this.errorModal = ''
 
       try {
         await api.apiRequest('post', url.agregarUsuario, { ...this.formulario })
         this.modal = ''
-        this.mensaje = 'Usuario registrado con éxito.'
+        notify('Usuario registrado con éxito.')
         this.paginaActual = 1
         await this.cargarUsuarios()
       } catch (error) {
-        this.errorModal = error.message || 'No se pudo registrar el usuario.'
+        notify(error.message || 'No se pudo registrar el usuario.', 'danger')
       } finally {
         this.guardando = false
       }
     },
     async guardarEdicion() {
       this.guardando = true
-      this.errorModal = ''
 
       try {
         await api.apiRequest('post', url.modificarUsuario, { ...this.formulario })
         this.modal = ''
-        this.mensaje = 'Usuario actualizado con éxito.'
+        notify('Usuario actualizado con éxito.')
         await this.cargarUsuarios()
       } catch (error) {
-        this.errorModal = error.message || 'No se pudieron guardar los cambios.'
+        notify(error.message || 'No se pudieron guardar los cambios.', 'danger')
       } finally {
         this.guardando = false
       }
@@ -646,7 +618,6 @@ export default {
       if (!this.usuarioSeleccionado) return
 
       this.guardando = true
-      this.errorModal = ''
 
       try {
         await api.apiRequest('post', url.eliminarUsuario, {
@@ -658,9 +629,9 @@ export default {
         this.paginaActual = Math.min(this.paginaActual, this.totalPaginas)
         this.modal = ''
         this.usuarioSeleccionado = null
-        this.mensaje = 'Usuario eliminado con éxito.'
+        notify('Usuario eliminado con éxito.')
       } catch (error) {
-        this.errorModal = error.message || 'No se pudo eliminar el usuario.'
+        notify(error.message || 'No se pudo eliminar el usuario.', 'danger')
       } finally {
         this.guardando = false
       }
@@ -668,7 +639,6 @@ export default {
     cerrarModal() {
       if (this.guardando) return
       this.modal = ''
-      this.errorModal = ''
       this.usuarioSeleccionado = null
     },
   },
@@ -676,16 +646,6 @@ export default {
 </script>
 
 <style scoped>
-.gestion-navbar .navbar-brand {
-  color: #233f5b !important;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.gestion-navbar .navbar-brand:hover {
-  transform: none;
-}
-
 .gestion-page {
   min-height: calc(100vh - 56px);
   padding: 2rem 1rem 3rem;
@@ -718,55 +678,6 @@ export default {
   background: #f8fafc;
 }
 
-.btn-add-user,
-.btn-search {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  color: #fff;
-  font-weight: 700;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.btn-add-user {
-  gap: 0.7rem;
-  padding: 0.55rem 1.2rem 0.55rem 0.65rem;
-  border: 0;
-  border-radius: 0.8rem;
-  background: linear-gradient(135deg, #0d6efd, #2458c6);
-  box-shadow: 0 5px 14px rgba(13, 110, 253, 0.2);
-}
-
-.add-user-icon {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 1.05rem;
-}
-
-.btn-add-user:hover,
-.btn-search:hover {
-  color: #fff;
-  transform: translateY(-1px);
-}
-
-.btn-add-user:hover {
-  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.28);
-}
-
-.btn-add-user:focus-visible,
-.btn-search:focus-visible {
-  outline: 3px solid rgba(13, 110, 253, 0.3);
-  outline-offset: 3px;
-}
-
 .search-form {
   width: min(100%, 410px);
 }
@@ -786,18 +697,6 @@ export default {
   z-index: 1;
   border-color: #8bb9ff;
   box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
-}
-
-.btn-search {
-  padding: 0 1.25rem;
-  border: 1px solid #0d6efd;
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: #0d6efd;
-  white-space: nowrap;
-}
-
-.btn-search:hover {
-  background: #0b5ed7;
 }
 
 .gestion-table thead th {
@@ -855,7 +754,7 @@ export default {
     flex-direction: column;
   }
 
-  .btn-add-user,
+  .gestion-toolbar > .btn,
   .search-form {
     width: 100%;
   }

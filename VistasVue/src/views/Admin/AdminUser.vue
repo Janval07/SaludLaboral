@@ -1,21 +1,9 @@
 <template>
-  <nav class="navbar sticky-top navbar-expand-sm bg-white shadow-sm admin-user-navbar">
-    <div class="container-fluid">
-      <a class="navbar-brand ms-2" href="#">
-        <span class="web-color">
-          <i class="bi bi-person-gear me-2" aria-hidden="true"></i>
-          ADMINISTRAR USUARIO
-        </span>
-      </a>
-    </div>
-  </nav>
+  <SiteNavbar title="ADMINISTRAR USUARIO" icon="bi-person-gear" />
 
   <main class="admin-user-page">
     <div class="admin-user-container">
-      <router-link
-        to="/InicioAdmin"
-        class="btn btn-outline-secondary rounded-pill mb-4"
-      >
+      <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill px-4 py-2 mb-4">
         <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>
         Regresar
       </router-link>
@@ -24,18 +12,17 @@
         <div class="card-body p-3 p-md-4 p-lg-5">
           <header class="text-center mb-4">
             <h1 class="page-title mb-2">Gestión de usuarios</h1>
-            <p class="page-subtitle mb-0">Administra todos los registros desde una sola pantalla.</p>
+            <p class="page-subtitle mb-0">
+              Administra todos los registros desde una sola pantalla.
+            </p>
           </header>
 
           <div class="row g-4 text-center mt-4">
             <div class="col-12 col-md-6 col-lg-3">
               <div class="card shadow-sm border-0 rounded-4 h-100 card-hover">
                 <div class="card-body d-flex flex-column align-items-center p-4">
-                  <i
-                    class="bi bi-table display-4 mb-3 text-primary"
-                    aria-hidden="true"
-                  ></i>
-                  <h2 class="card-title fs-5">Gestionar usuarios</h2>
+                  <i class="bi bi-table display-4 mb-3 text-primary" aria-hidden="true"></i>
+                  <h2 class="card-title">Gestionar usuarios</h2>
                   <router-link
                     to="/GestionUser"
                     class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
@@ -46,7 +33,6 @@
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>
@@ -54,17 +40,15 @@
   </main>
 </template>
 
+<script>
+import SiteNavbar from '@/components/SiteNavbar.vue'
+
+export default {
+  components: { SiteNavbar },
+}
+</script>
+
 <style scoped>
-.admin-user-navbar .navbar-brand {
-  color: #233f5b !important;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.admin-user-navbar .navbar-brand:hover {
-  transform: none;
-}
-
 .admin-user-page {
   min-height: calc(100vh - 56px);
   padding: 2rem 1rem 3rem;
@@ -78,7 +62,7 @@
 
 .page-title {
   color: #233f5b;
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -88,7 +72,9 @@
 }
 
 .card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .card-hover:hover {

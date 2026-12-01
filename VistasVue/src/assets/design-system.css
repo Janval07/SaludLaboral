@@ -1,0 +1,267 @@
+.unified-ui {
+  --institutional-blue: #162b61;
+  --institutional-blue-hover: #10214d;
+  --body-font-size: 14px;
+  --section-font-size: 17px;
+  --title-font-size: 20px;
+  color: #233f5b;
+  font-family: 'Montserrat', sans-serif;
+  font-size: var(--body-font-size);
+  min-height: 100vh;
+  background-color: #f8fbff;
+  background-image:
+    radial-gradient(ellipse at 100% 0%, rgba(211, 228, 249, 0.75), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(219, 238, 246, 0.75), transparent 48%),
+    linear-gradient(180deg, #f8fbff 0%, #fff 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.unified-ui h1,
+.unified-ui h2,
+.unified-ui .h1,
+.unified-ui .h2,
+.unified-ui .page-title {
+  font-size: var(--title-font-size) !important;
+  font-weight: 700 !important;
+}
+
+.unified-ui h3,
+.unified-ui h4,
+.unified-ui h5,
+.unified-ui h6,
+.unified-ui .h3,
+.unified-ui .h4,
+.unified-ui .h5,
+.unified-ui .h6,
+.unified-ui .dashboard-title {
+  font-size: var(--section-font-size) !important;
+  font-weight: 600;
+}
+
+.unified-ui h2.dashboard-title {
+  font-size: var(--title-font-size) !important;
+}
+
+.unified-ui .eyebrow {
+  font-size: var(--title-font-size) !important;
+  font-weight: 700 !important;
+}
+
+.unified-ui p,
+.unified-ui label,
+.unified-ui th,
+.unified-ui td,
+.unified-ui .form-control,
+.unified-ui .form-select,
+.unified-ui .form-label,
+.unified-ui .page-subtitle,
+.unified-ui .small,
+.unified-ui small {
+  font-size: var(--body-font-size) !important;
+}
+
+.unified-ui p {
+  font-weight: 400 !important;
+  text-align: inherit !important;
+}
+
+.unified-ui .text-primary {
+  color: var(--institutional-blue) !important;
+}
+
+.unified-ui .site-navbar,
+.unified-ui .navbar.site-navbar {
+  min-height: 64px;
+  padding-block: 0.5rem;
+  background-color: var(--institutional-blue);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+.unified-ui .site-navbar .navbar-brand,
+.unified-ui .site-navbar .web-color {
+  color: #fff !important;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--section-font-size);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.unified-ui .site-navbar .nav-link {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.65rem;
+  color: #fff !important;
+  font-size: var(--body-font-size);
+  font-weight: 600 !important;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.unified-ui .site-navbar .nav-link:hover,
+.unified-ui .site-navbar .nav-link:focus-visible {
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.unified-ui .site-navbar .navbar-toggler {
+  padding: 0.4rem 0.6rem;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.unified-ui .site-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+}
+
+.unified-ui .btn {
+  min-height: 42px;
+  padding: 0.5rem 1.5rem !important;
+  border-radius: 50rem !important;
+  font-size: var(--body-font-size) !important;
+  font-weight: 700 !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.unified-ui .btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.45rem 0.9rem rgba(15, 23, 42, 0.16);
+}
+
+.unified-ui .btn-primary,
+.unified-ui .btn-primary:active,
+.unified-ui .btn-primary:focus-visible {
+  border-color: var(--institutional-blue) !important;
+  background-color: var(--institutional-blue) !important;
+}
+
+.unified-ui .btn-primary:not(:disabled):hover {
+  border-color: var(--institutional-blue-hover) !important;
+  background-color: var(--institutional-blue-hover) !important;
+}
+
+.unified-ui .btn-outline-primary {
+  border-color: var(--institutional-blue) !important;
+  color: var(--institutional-blue) !important;
+}
+
+.unified-ui .btn-outline-primary:not(:disabled):hover {
+  border-color: var(--institutional-blue) !important;
+  background-color: var(--institutional-blue) !important;
+  color: #fff !important;
+}
+
+.unified-ui .btn-danger,
+.unified-ui .btn-danger:active,
+.unified-ui .btn-danger:focus-visible {
+  border-color: #dc3545 !important;
+  background-color: #dc3545 !important;
+}
+
+.unified-ui .btn.action-button,
+.unified-ui .btn.page-control,
+.unified-ui .btn.toast-dismiss,
+.unified-ui .btn-close {
+  min-height: 34px;
+  padding: 0.35rem !important;
+}
+
+.unified-ui .btn.action-button,
+.unified-ui .btn.page-control {
+  width: 38px;
+  height: 38px;
+}
+
+.unified-ui .btn-close {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #d5deea;
+  border-radius: 50% !important;
+  background: transparent;
+  color: #475569;
+  opacity: 1;
+}
+
+.unified-ui .toast-container {
+  z-index: 1090;
+  width: min(100%, 480px);
+}
+
+.unified-ui .toast {
+  width: 100%;
+  border-radius: 1rem;
+}
+
+.unified-ui .toast-body {
+  font-size: var(--body-font-size);
+  font-weight: 600;
+}
+
+.unified-ui .table {
+  font-size: var(--body-font-size);
+}
+
+.unified-ui .table-header {
+  background: var(--institutional-blue);
+}
+
+.unified-ui .gestion-table thead {
+  background-color: var(--institutional-blue);
+}
+
+.unified-ui .table-header th,
+.unified-ui .gestion-table thead th {
+  background-color: var(--institutional-blue) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 767.98px) {
+  .unified-ui .site-navbar .navbar-collapse {
+    padding-top: 0.5rem;
+  }
+
+  .unified-ui .site-navbar .nav-link {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .unified-ui
+    .btn:not(.action-button):not(.page-control):not(.toast-dismiss):not(.btn-close):not(
+      .navbar-toggler
+    ) {
+    width: 100%;
+  }
+
+  .unified-ui .site-navbar .navbar-brand {
+    max-width: calc(100% - 4.5rem);
+    white-space: normal;
+  }
+
+  .unified-ui .search-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .unified-ui .search-control .form-control,
+  .unified-ui .search-control .btn {
+    width: 100%;
+    border-radius: 50rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unified-ui *,
+  .unified-ui *::before,
+  .unified-ui *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

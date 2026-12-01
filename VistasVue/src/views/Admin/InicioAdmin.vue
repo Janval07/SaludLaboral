@@ -1,43 +1,5 @@
 <template>
-  <nav class="navbar sticky-top navbar-expand-sm">
-    <div class="container-fluid">
-      <a class="navbar-brand ms-2" href="#">
-        <span class="web-color ms-2">ADMINISTRADOR</span>
-      </a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mynavbar"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mynavbar">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <router-link to="/guia" target="mainFrame" class="nav-link">
-              <i class="bi bi-book me-2" aria-hidden="true"></i>
-              Guía de Evaluación
-            </router-link>
-          </li>
-
-          <li class="nav-item">
-            <router-link to="/ayuda" target="mainFrame" class="nav-link">
-              <i class="bi bi-question-circle me-2" aria-hidden="true"></i>
-              Ayuda
-            </router-link>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#" @click.prevent="Logout" target="_top">
-              <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
-              Salir
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <SiteNavbar title="ADMINISTRADOR" icon="bi-person-gear" />
   <section id="pantalla">
     <div class="contenedor">
       <div class="text-center mb-5">
@@ -97,7 +59,7 @@
                 to="/informe"
                 target="mainFrame"
                 class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
-                >
+              >
                 <i class="bi bi-journal-text me-2" aria-hidden="true"></i>
                 Informe
               </router-link>
@@ -110,17 +72,11 @@
 </template>
 
 <script>
+import SiteNavbar from '@/components/SiteNavbar.vue'
+
 export default {
-  name: 'App',
-  data() {
-    return {}
-  },
-  methods: {
-    async Logout() {
-      localStorage.removeItem('userSession')
-      this.$router.push({ name: 'login' })
-    },
-  },
+  name: 'InicioAdmin',
+  components: { SiteNavbar },
 }
 </script>
 
@@ -139,32 +95,17 @@ export default {
   padding: 0;
 }
 
-.navbar .nav-link {
-  border-radius: 0.5rem;
-  padding: 0.55rem 0.8rem;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.navbar .nav-link:hover,
-.navbar .nav-link:focus-visible {
-  color: #fff !important;
-  background-color: rgba(255, 255, 255, 0.16);
-  transform: none;
-}
-
-.eyebrow {
+#pantalla .eyebrow {
   color: #364983;
-  font-size: 25pt;
+  font-size: 22px !important;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-align: center;
 }
 
-.dashboard-title {
+#pantalla .dashboard-title {
   color: #233f5b;
-  font-size: 18pt;
+  font-size: 22px !important;
   font-weight: 700;
 }
 
@@ -175,7 +116,8 @@ export default {
 }
 
 .texto p {
-  font-size: 14pt;
+  font-size: 20px !important;
+  line-height: 1.6;
   margin: 0;
 }
 
@@ -193,6 +135,11 @@ export default {
 .card-title {
   color: #233f5b;
   font-weight: 700;
+  font-size: 18px !important;
+}
+
+.contenedor .btn {
+  font-size: 16px !important;
 }
 
 @media (max-width: 767.98px) {
