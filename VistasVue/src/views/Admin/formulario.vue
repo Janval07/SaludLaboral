@@ -265,8 +265,18 @@
           >
             <i class="bi bi-arrow-left me-2"></i> Regresar
           </router-link>
-          <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
-            Siguiente <i class="bi bi-arrow-right ms-2"></i>
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm"
+            :disabled="guardando"
+          >
+            <span
+              v-if="guardando"
+              class="spinner-border spinner-border-sm me-2"
+              aria-hidden="true"
+            ></span>
+            {{ guardando ? 'Guardando...' : 'Siguiente' }}
+            <i v-if="!guardando" class="bi bi-arrow-right ms-2"></i>
           </button>
         </div>
       </form>
@@ -296,6 +306,7 @@ export default {
       respuesta: null,
       id_pregunta: null,
       mostrarErrores: false,
+      guardando: false,
     }
   },
   computed: {
@@ -325,6 +336,8 @@ export default {
       return this.mostrarErrores && this.camposFaltantes.some((campo) => campo.id === id)
     },
     async siguiente() {
+      if (this.guardando) return
+
       if (this.camposFaltantes.length) {
         this.mostrarErrores = true
         const primerCampo = this.camposFaltantes[0]
@@ -364,24 +377,29 @@ export default {
         Formulario,
       }
       console.log(CapturaFormulario)
-      const res = await api.apiRequest('post', url.guardarDatosFormulario, CapturaFormulario)
+      this.guardando = true
+      try {
+        const res = await api.apiRequest('post', url.guardarDatosFormulario, CapturaFormulario)
 
-      console.log(res)
+        console.log(res)
 
-      if (!res) {
-        alert('No fue posible guardar los datos del formulario.')
-        return
+        if (!res) {
+          alert('No fue posible guardar los datos del formulario.')
+          return
+        }
+
+        const formulario = res.formulario ?? res.Formulario ?? Formulario
+        const datosFormulario = {
+          ...res,
+          formulario: formulario.map((item) => ({ ...item, fecha: this.fecha })),
+        }
+        localStorage.setItem('DatosFormulario', JSON.stringify(datosFormulario))
+
+        //Captura de preguntas de formulario
+        this.$router.push('/formulario2')
+      } finally {
+        this.guardando = false
       }
-
-      const formulario = res.formulario ?? res.Formulario ?? Formulario
-      const datosFormulario = {
-        ...res,
-        formulario: formulario.map((item) => ({ ...item, fecha: this.fecha })),
-      }
-      localStorage.setItem('DatosFormulario', JSON.stringify(datosFormulario))
-
-      //Captura de preguntas de formulario
-      this.$router.push('/formulario2')
     },
   },
 }

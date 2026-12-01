@@ -222,6 +222,8 @@ export default {
   },
   methods: {
     async login() {
+      if (!this.isEnabled) return
+
       if (!this.usuario || !this.contrasena) {
         notify('Por favor, llene todos los campos.', 'danger')
         return

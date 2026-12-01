@@ -586,6 +586,8 @@ export default {
       this.modal = 'confirmar-alta'
     },
     async confirmarAlta() {
+      if (this.guardando) return
+
       this.guardando = true
 
       try {
@@ -601,6 +603,8 @@ export default {
       }
     },
     async guardarEdicion() {
+      if (this.guardando) return
+
       this.guardando = true
 
       try {
@@ -615,7 +619,7 @@ export default {
       }
     },
     async confirmarBaja() {
-      if (!this.usuarioSeleccionado) return
+      if (this.guardando || !this.usuarioSeleccionado) return
 
       this.guardando = true
 
