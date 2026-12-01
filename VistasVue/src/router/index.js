@@ -7,7 +7,6 @@ import formulario from '@/views/Admin/formulario.vue'
 import formulario2 from '@/views/Admin/formulario2.vue'
 import ayuda from '@/views/Admin/ayuda.vue'
 import AdminUser from '@/views/Admin/AdminUser.vue'
-import Informe from '@/views/Admin/Informe.vue'
 import GestionUser from '@/views/Admin/GestionUser.vue'
 import InicioAlumno from '@/views/User/InicioAlumno.vue'
 import resultado from '@/views/Admin/resultado.vue'
@@ -68,12 +67,6 @@ const router = createRouter({
       path: '/adminuser',
       name: 'adminuser',
       component: AdminUser,
-      meta: { requiresAuth: true, requiredRole: 'admin' },
-    },
-    {
-      path: '/informe',
-      name: 'informe',
-      component: Informe,
       meta: { requiresAuth: true, requiredRole: 'admin' },
     },
     {

@@ -2,7 +2,7 @@
   <SiteNavbar title="INFORMACIÓN DE TRABAJADORES" icon="bi-people" />
   <main class="resultado-page container-fluid">
     <div class="resultado-container">
-      <router-link to="/informe" class="btn btn-outline-secondary rounded-pill px-4 py-2 mb-4">
+      <router-link to="/InicioAdmin" class="btn btn-outline-secondary rounded-pill px-4 py-2 mb-4">
         <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Regresar
       </router-link>
 

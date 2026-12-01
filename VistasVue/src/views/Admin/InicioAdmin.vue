@@ -56,12 +56,11 @@
               <i class="bi bi-journal-text display-4 mb-3 text-warning" aria-hidden="true"></i>
               <h5 class="card-title">Solicitar informe</h5>
               <router-link
-                to="/informe"
-                target="mainFrame"
+                to="/resultado"
                 class="btn btn-primary w-100 rounded-pill mt-3 fw-bold"
               >
-                <i class="bi bi-journal-text me-2" aria-hidden="true"></i>
-                Informe
+                <i class="bi bi-file-earmark-bar-graph me-2" aria-hidden="true"></i>
+                Ver Informe
               </router-link>
             </div>
           </div>
