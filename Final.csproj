@@ -10,6 +10,12 @@
     <Folder Include="VistasVue\" />
   </ItemGroup>
 
+	<ItemGroup>
+		<Content Include="VistasVue\dist\**\*" >
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="8.0.17" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.6" />
