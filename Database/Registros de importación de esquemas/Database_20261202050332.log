@@ -1,0 +1,89 @@
+01/12/2026 11:03:32 p. m.	Este registro contiene información acerca de la operación de importación de esquema en el proyecto 'Database' del equipo 'DESKTOP-P9OSADB' por el usuario 'Jan'.
+01/12/2026 11:03:32 p. m.	Se inició la importación del esquema de la base de datos.
+01/12/2026 11:03:38 p. m.	Recopilando inicios de sesión
+01/12/2026 11:05:48 p. m.	Recopilando credenciales de la base de datos
+01/12/2026 11:05:48 p. m.	Recopilando opciones de base de datos
+01/12/2026 11:05:48 p. m.	Recopilando la opción de configuración de ámbito de la base de datos genérica
+01/12/2026 11:05:48 p. m.	Recopilando usuarios
+01/12/2026 11:05:48 p. m.	Recopilando roles
+01/12/2026 11:05:48 p. m.	Recopilando roles de aplicación
+01/12/2026 11:05:48 p. m.	Recopilando pertenencias a roles
+01/12/2026 11:05:48 p. m.	Recopilando grupos de archivos
+01/12/2026 11:05:48 p. m.	Recopilando archivos
+01/12/2026 11:05:48 p. m.	Recopilando catálogos de texto completo
+01/12/2026 11:05:48 p. m.	Recopilando ensamblados
+01/12/2026 11:05:48 p. m.	Recopilando certificados
+01/12/2026 11:05:48 p. m.	Recopilando claves simétricas
+01/12/2026 11:05:48 p. m.	Recopilando claves simétricas cifradas
+01/12/2026 11:05:48 p. m.	Recopilando esquemas
+01/12/2026 11:05:48 p. m.	Recopilando colecciones de esquemas XML
+01/12/2026 11:05:48 p. m.	Recopilando tipos de datos definidos por el usuario
+01/12/2026 11:05:48 p. m.	Recopilando tipos definidos por el usuario
+01/12/2026 11:05:48 p. m.	Recopilando tipos de tabla
+01/12/2026 11:05:48 p. m.	Recopilando claves únicas para tipos de tabla
+01/12/2026 11:05:48 p. m.	Recopilando claves principales para tipos de tabla
+01/12/2026 11:05:48 p. m.	Recopilando índices para tipos de tablas
+01/12/2026 11:05:48 p. m.	Recopilando restricciones CHECK para tipos de tabla
+01/12/2026 11:05:48 p. m.	Recopilando restricciones DEFAULT para tipos de tabla
+01/12/2026 11:05:48 p. m.	Recopilando funciones de partición
+01/12/2026 11:05:48 p. m.	Recopilando esquemas de partición
+01/12/2026 11:05:48 p. m.	Recopilando funciones
+01/12/2026 11:05:48 p. m.	Recopilando funciones cifradas
+01/12/2026 11:05:48 p. m.	Recopilando agregados
+01/12/2026 11:05:49 p. m.	Recopilando procedimientos
+01/12/2026 11:05:49 p. m.	Recopilando procedimientos cifrados
+01/12/2026 11:05:49 p. m.	Recopilando tablas
+01/12/2026 11:05:49 p. m.	Recopilando claves principales
+01/12/2026 11:05:49 p. m.	Recopilando restricciones UNIQUE
+01/12/2026 11:05:49 p. m.	Recopilando claves externas
+01/12/2026 11:05:49 p. m.	Recopilando restricciones DEFAULT
+01/12/2026 11:05:49 p. m.	Recopilando restricciones CHECK
+01/12/2026 11:05:49 p. m.	Recopilando vistas
+01/12/2026 11:05:50 p. m.	Recopilando vistas cifradas
+01/12/2026 11:05:50 p. m.	Recopilando índices
+01/12/2026 11:05:50 p. m.	Recopilando estadísticas
+01/12/2026 11:05:50 p. m.	Recopilando listas de palabras irrelevantes de índices de texto completo
+01/12/2026 11:05:50 p. m.	Recopilando listas de propiedades de búsqueda
+01/12/2026 11:05:50 p. m.	Recopilando propiedades de búsqueda
+01/12/2026 11:05:50 p. m.	Recopilando índices de texto completo
+01/12/2026 11:05:50 p. m.	Recopilando índices de almacenamiento de columnas
+01/12/2026 11:05:50 p. m.	Recopilando índices espaciales
+01/12/2026 11:05:50 p. m.	Recopilando índices XML
+01/12/2026 11:05:50 p. m.	Recolección de índices JSON
+01/12/2026 11:05:50 p. m.	Recopilando índices XML selectivos
+01/12/2026 11:05:50 p. m.	Recopilando desencadenadores cifrados
+01/12/2026 11:05:50 p. m.	Recopilando desencadenadores
+01/12/2026 11:05:50 p. m.	Recopilando DDL triggers cifrados y de CLR
+01/12/2026 11:05:50 p. m.	Recopilando DDL triggers
+01/12/2026 11:05:50 p. m.	Creación de la restricción perimetral en curso
+01/12/2026 11:05:50 p. m.	Recopilando sinónimos
+01/12/2026 11:05:50 p. m.	Recopilando valores predeterminados
+01/12/2026 11:05:50 p. m.	Recopilando enlaces UDDT de restricción de datos
+01/12/2026 11:05:50 p. m.	Recopilando reglas
+01/12/2026 11:05:50 p. m.	Recopilando enlaces UDDT de restricción de datos
+01/12/2026 11:05:50 p. m.	Recopilando tipos de mensaje
+01/12/2026 11:05:50 p. m.	Recopilando colas
+01/12/2026 11:05:50 p. m.	Recopilando contratos
+01/12/2026 11:05:50 p. m.	Recopilando servicios
+01/12/2026 11:05:50 p. m.	Recopilando notificaciones de eventos
+01/12/2026 11:05:50 p. m.	Recopilando enlaces de servicio remoto
+01/12/2026 11:05:50 p. m.	Recopilando prioridades de Broker
+01/12/2026 11:05:50 p. m.	Recopilando firmas
+01/12/2026 11:05:50 p. m.	Recopilando opciones de compresión
+01/12/2026 11:05:51 p. m.	Recopilando tipos de secuencia
+01/12/2026 11:05:51 p. m.	Recopilando directivas de seguridad
+01/12/2026 11:05:51 p. m.	Recopilar claves de cifrado de columna
+01/12/2026 11:05:51 p. m.	Recopilando claves maestras de columna
+01/12/2026 11:05:51 p. m.	Recopilando notificaciones de eventos
+01/12/2026 11:05:51 p. m.	Recopilando orígenes de datos externos
+01/12/2026 11:05:51 p. m.	Recopilando formatos de archivo externos
+01/12/2026 11:05:51 p. m.	Recopilando modelos externos
+01/12/2026 11:05:51 p. m.	Recopilando tablas externas
+01/12/2026 11:05:51 p. m.	Recopilando opciones de compresión de índice XML
+01/12/2026 11:05:51 p. m.	Recopilando propiedades extendidas
+01/12/2026 11:05:51 p. m.	Recopilando ensamblados
+01/12/2026 11:05:52 p. m.	Buscando elementos duplicados en el proyecto
+01/12/2026 11:05:52 p. m.	Ha finalizado el procesamiento de los elementos duplicados
+01/12/2026 11:05:53 p. m.	Finalizó la importación de la base de datos.
+01/12/2026 11:05:53 p. m.	Se guardó un resumen de la importación en la siguiente ubicación: C:\Codigo\SaludLaboral\Database\Registros de importación de esquemas\Database_20261202050332.log
+01/12/2026 11:05:53 p. m.	Haga clic en Finalizar para continuar...
