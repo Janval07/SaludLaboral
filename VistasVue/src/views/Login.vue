@@ -73,7 +73,7 @@
     </div>
     <div class="carousel-inner">
       <div class="carousel-item active">
-        <img src="../assets/img/01C.png" class="d-block w-100" alt="..." />
+        <img src="../assets/img/01C.webp" class="d-block w-100" alt="..." />
         <div class="carousel-caption">
           <h5 class="programacion">Prácticas de Enfermería</h5>
           <h5 class="intro">Salud Laboral</h5>
@@ -86,7 +86,7 @@
         </div>
       </div>
       <div class="carousel-item">
-        <img src="../assets/img/02C.png" class="d-block w-100" alt="..." />
+        <img src="../assets/img/02C.webp" class="d-block w-100" alt="..." />
         <div class="carousel-caption">
           <h5>Departamento</h5>
           <h5 class="programacion">de Enfermería</h5>
